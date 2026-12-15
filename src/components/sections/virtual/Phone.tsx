@@ -59,7 +59,7 @@ export function Phone({ sport }: { sport: Virtual }) {
           <div className="relative aspect-video overflow-hidden bg-deep">
             <Feed sport={sport} />
             <span className="absolute top-2 left-2 flex items-center gap-1.5 rounded bg-[#b3261e] px-1.5 py-0.5 text-[11px] leading-4 font-semibold tracking-[.06em] text-white uppercase">
-              <span className="vs-dot size-1.5 rounded-full bg-white" />Virtual · Live
+              <span className="vs-dot size-1.5 rounded-full bg-white" />Live
             </span>
           </div>
 

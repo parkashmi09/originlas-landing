@@ -103,7 +103,7 @@ function Stream({ sport }: { sport: Virtual }) {
       <div className="absolute top-3 left-3 flex max-w-[calc(100%-24px)] items-stretch overflow-hidden rounded-md bg-canvas/80 text-[11px] leading-4 font-semibold tracking-[.06em] uppercase backdrop-blur-sm ring-1 ring-line sm:top-4 sm:left-4">
         <span className="flex shrink-0 items-center gap-1.5 bg-[#b3261e] px-2 py-1.5 text-white">
           <span className="vs-dot size-1.5 rounded-full bg-white" />
-          Virtual · Live
+          Live
         </span>
         <span className="truncate px-2.5 py-1.5 text-text">{sport.fixture}</span>
         <span className="tnum shrink-0 border-l border-line px-2.5 py-1.5 text-gold-hi" aria-label="Match clock">{clock}</span>
