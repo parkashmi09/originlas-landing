@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* ORYVA tokens, taken from Jumbo Flush V2 (the quality benchmark): near-black canvas, emerald satin, cream gold.
+   Components use these names (bg-surface, text-muted, …), never a hex. */
+:root {
+  --canvas: #010805;
+  --deep: #03130d;
+  --surface: #0a2a20;
+  --elevated: #0f3528;
+  --emerald: #087f5b;
+  --accent: #19b884;
+  --gold: #d9c27e;
+  --gold-hi: #f3e6b0;
+  --text: #efe6cf;
+  --muted: #a1ada6;
+  --ink: #14110a;
+  --line: rgb(255 255 255 / .07);
+  --line-gold: rgb(217 194 126 / .4);
+  --e2: 0 2px 4px rgb(0 0 0 / .4), 0 12px 28px -6px rgb(0 0 0 / .7);
+  --e3: 0 4px 8px rgb(0 0 0 / .45), 0 24px 56px -12px rgb(0 0 0 / .85);
+  --grad-gold: linear-gradient(180deg, var(--gold-hi), var(--gold));
+  --grad-pill: linear-gradient(180deg, #f3e6b0, #d3c988);
+  --grad-silver: linear-gradient(180deg, #fbfbf8 0%, #c9ceca 38%, #7f8784 52%, #e6e9e6 66%, #9aa29f 100%);
+  /* the page: near-black, emerald only in the satin folds that catch the light */
+  --silk: radial-gradient(55% 30% at 72% 0%, rgb(7 52 38 / .9), transparent 70%), linear-gradient(158deg, transparent 8%, rgb(6 44 33 / .55) 14%, rgb(52 170 130 / .18) 16.5%, rgb(6 44 33 / .5) 19%, transparent 26%), linear-gradient(200deg, transparent 38%, rgb(5 36 27 / .6) 46%, rgb(45 150 115 / .14) 49%, rgb(1 10 7 / .7) 53%, transparent 60%), radial-gradient(120% 80% at 50% 50%, transparent 40%, rgb(0 0 0 / .55));
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --header-h: 64px;
+  color-scheme: dark;
+}
+@media (min-width: 1024px) { :root { --header-h: 76px; } }
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-deep: var(--deep);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-emerald: var(--emerald);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-gold-hi: var(--gold-hi);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-line-gold: var(--line-gold);
+  --shadow-e2: var(--e2);
+  --shadow-e3: var(--e3);
+}
+@theme {
+  --breakpoint-xl: 90rem;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--silk) fixed, var(--canvas); color: var(--text); scroll-padding-top: calc(var(--header-h) + 16px); }
+html, body { overflow-x: clip; }
+html.lenis { scroll-behavior: auto; }
+body { font-family: var(--font-sans); font-size: 14px; line-height: 22px; -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+::selection { background: var(--gold); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+
+@layer components {
+  .t-silver { background: var(--grad-silver); background-clip: text; color: transparent; filter: drop-shadow(0 2px 10px rgb(0 0 0 / .5)); }
+  .t-gold { background: var(--grad-gold); background-clip: text; color: transparent; }
+  .kicker { display: block; font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .32em; color: var(--gold); text-transform: uppercase; }
+  .pill { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 28px; border-radius: 999px; font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: filter .2s, background-color .2s; }
+  .pill-cream { background: var(--grad-pill); color: var(--ink); box-shadow: 0 10px 28px -10px rgb(226 198 130 / .45); }
+  .pill-cream:hover { filter: brightness(1.06); }
+  .pill-line { color: var(--text); box-shadow: inset 0 0 0 1px rgb(217 194 126 / .55); }
+  .pill-line:hover { background: rgb(217 194 126 / .08); }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Scroll reveal (components/Reveal): a block swings up from a 3D tilt into place, once, staggered 90ms by --i. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal [data-reveal]:not([data-in]) { opacity: 0; }
+  .reveal [data-reveal][data-in] { transform-origin: 50% 100%; animation: rise-3d 900ms cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(min(var(--i, 0), 7) * 90ms); }
+  @keyframes rise-3d { from { opacity: 0; transform: perspective(1100px) translate3d(0, 70px, -120px) rotateX(28deg); } 55% { opacity: 1; } }
+}

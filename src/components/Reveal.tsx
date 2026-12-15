@@ -18,8 +18,8 @@ export function Reveal() {
       el.style.setProperty("--i", String(i));
     };
     // list items first (staggered among their siblings), then whatever top-level blocks are still unmarked
-    document.querySelectorAll<HTMLElement>("[data-b2b] section li").forEach((li) => mark(li, [...li.parentElement!.children].indexOf(li)));
-    document.querySelectorAll<HTMLElement>("[data-b2b] section > *").forEach((el) => mark(el, [...el.parentElement!.children].indexOf(el)));
+    document.querySelectorAll<HTMLElement>("main section li").forEach((li) => mark(li, [...li.parentElement!.children].indexOf(li)));
+    document.querySelectorAll<HTMLElement>("main section > *").forEach((el) => mark(el, [...el.parentElement!.children].indexOf(el)));
 
     root.classList.add("reveal");
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
