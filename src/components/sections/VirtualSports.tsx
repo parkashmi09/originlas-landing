@@ -4,6 +4,7 @@ import "./virtual.css";
 import { useEffect, useState } from "react";
 import { Phone } from "@/components/sections/virtual/Phone";
 import { Feed, still, useClock, useFlash } from "@/components/sections/virtual/shared";
+import { SportPicker } from "@/components/sections/virtual/SportPicker";
 import { cn } from "@/lib/utils";
 import { VIRTUALS, type Virtual } from "@/lib/virtuals";
 
@@ -38,37 +39,11 @@ export function VirtualSports() {
         </p>
 
         <div data-reveal="" style={{ "--i": 3 } as React.CSSProperties} className="mt-8">
-          {/* tabs: a scrolling row on phones, wrapping in the desktop column */}
-          <div role="tablist" aria-label="Choose a sport" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0 lg:flex-wrap">
-            {VIRTUALS.map((v, i) => (
-              <button
-                key={v.id}
-                id={`vs-tab-${v.id}`}
-                role="tab"
-                aria-selected={i === at}
-                aria-controls="vs-panel"
-                tabIndex={i === at ? 0 : -1}
-                onClick={() => pick(i)}
-                onKeyDown={(e) => {
-                  const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-                  if (!d) return;
-                  pick(i + d);
-                  document.getElementById(`vs-tab-${VIRTUALS[(i + d + VIRTUALS.length) % VIRTUALS.length].id}`)?.focus();
-                }}
-                className={cn(
-                  "relative h-11 shrink-0 overflow-hidden rounded-full px-5 text-[12px] font-semibold tracking-[.08em] uppercase transition-colors",
-                  i === at ? "bg-surface text-gold-hi shadow-[inset_0_0_0_1px_var(--line-gold)]" : "text-muted shadow-[inset_0_0_0_1px_var(--line)] hover:text-text",
-                )}
-              >
-                {v.short}
-                {/* how long until auto-advance */}
-                {i === at && !held && <span key={at} aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px origin-left bg-gold motion-safe:animate-[vs-grow_10s_linear]" />}
-              </button>
-            ))}
-          </div>
+          {/* owner: the sports as the Dock (round stills, preview variation 5); the Mobile/Web switch below stays as it was */}
+          <SportPicker v={5} noSwitch at={at} pick={pick} view={view} setView={setView} />
 
           {/* the Mobile / Web switch */}
-          <div role="radiogroup" aria-label="View" className="relative mt-4 inline-grid grid-cols-2 rounded-full p-1 shadow-[inset_0_0_0_1px_rgb(217_194_126/.35)]">
+          <div role="radiogroup" aria-label="View" className="relative mt-6 inline-grid grid-cols-2 rounded-full p-1 shadow-[inset_0_0_0_1px_rgb(217_194_126/.35)]">
             <span aria-hidden="true" className={cn("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full [background:var(--grad-pill)] transition-transform duration-500 ease-[var(--ease-out)]", view === "web" && "translate-x-full")} />
             {(["mobile", "web"] as const).map((v) => (
               <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)}
@@ -80,7 +55,7 @@ export function VirtualSports() {
         </div>
       </div>
 
-      <div id="vs-panel" role="tabpanel" aria-labelledby={`vs-tab-${sport.id}`} key={`${sport.id}-${view}`} className="vs-fade min-w-0">
+      <div id="vs-panel" role="tabpanel" aria-label={sport.name} key={`${sport.id}-${view}`} className="vs-fade min-w-0">
         {view === "mobile" ? <Phone sport={sport} /> : (
           <div className="grid gap-5">
             <Stream sport={sport} />

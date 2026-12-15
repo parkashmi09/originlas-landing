@@ -4,13 +4,13 @@ import { cn } from "@/lib/utils";
 import { VIRTUALS } from "@/lib/virtuals";
 
 export type View = "mobile" | "web";
-type P = { v: 1 | 2 | 3 | 4 | 5; at: number; pick: (i: number) => void; view: View; setView: (v: View) => void };
+type P = { v: 1 | 2 | 3 | 4 | 5; at: number; pick: (i: number) => void; view: View; setView: (v: View) => void; noSwitch?: boolean };
 
 /**
  * The sport tabs and the Mobile/Web switch for the Virtual Sports section. Owner: on phones the old row ran off the
  * screen and sat left; five centred designs are on /preview/sports and `v` picks one.
  */
-export function SportPicker({ v, at, pick, view, setView }: P) {
+export function SportPicker({ v, at, pick, view, setView, noSwitch }: P) {
   const tabs = (render: (s: (typeof VIRTUALS)[number], i: number, on: boolean) => React.ReactNode, className: string) => (
     <div role="tablist" aria-label="Choose a sport" className={className}>
       {VIRTUALS.map((s, i) => render(s, i, i === at))}
@@ -96,7 +96,7 @@ export function SportPicker({ v, at, pick, view, setView }: P) {
           <span className={cn("text-[10px] font-semibold tracking-[.1em] uppercase", on ? "text-gold-hi" : "text-muted")}>{s.short}</span>
         </>),
         "grid grid-cols-4 justify-items-center gap-1")}
-      {icons}
+      {!noSwitch && icons}
     </div>
   );
 }
