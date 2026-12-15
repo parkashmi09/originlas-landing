@@ -6,6 +6,8 @@ import { VirtualSports } from "@/components/sections/VirtualSports";
 import { Mythology } from "@/components/sections/Mythology";
 import { JumboFlush } from "@/components/sections/JumboFlush";
 import { Reveal } from "@/components/Reveal";
+import { Contact } from "@/components/sections/Contact";
+import { GameModalProvider } from "@/components/GameModal";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
 // The home page, built section by section after each is approved on /preview (master prompt, Phase 4).
@@ -15,6 +17,7 @@ export default function Home() {
       <SmoothScroll />
       <Reveal />
       <Header />
+      <GameModalProvider>
       <main>
         <Hero />
         <WhyOriginals />
@@ -22,8 +25,9 @@ export default function Home() {
         <Mythology />
         <VirtualSports />
         <JumboFlush />
-        <section id="contact" className="h-px" />
+        <Contact />
       </main>
+      </GameModalProvider>
     </>
   );
 }

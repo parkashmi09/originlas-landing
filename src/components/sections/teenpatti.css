@@ -1,0 +1,2 @@
+/* the incoming Teen Patti game's colour bursts behind it as it turns in */
+@keyframes flip-burst { 0% { opacity: 0; transform: scale(.5); } 30% { opacity: .9; } 100% { opacity: 0; transform: scale(1.3); } }
