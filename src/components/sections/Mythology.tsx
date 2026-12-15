@@ -34,17 +34,20 @@ export function Mythology() {
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(1_8_5/.9))]" />
               {/* Tales of Ramayan: the moment Ravan falls, a big-win burst (owner: "100x mil gaya" type) */}
               {m.winAt && win[m.id] && (
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid place-items-center">
-                  <span className="absolute size-[46%] max-h-full rounded-full bg-[radial-gradient(closest-side,rgb(243_230_176/.55),transparent)] motion-safe:animate-[win-burst_1.2s_ease-out_both]" />
-                  <span className="relative text-center motion-safe:animate-[win-pop_.7s_cubic-bezier(.2,1.6,.4,1)_both]">
-                    <span className="t-gold block font-display text-[64px] leading-none font-semibold drop-shadow-[0_6px_30px_rgb(0_0_0/.6)] sm:text-[120px] md:text-[150px]">{m.winX ?? "100×"}</span>
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid place-items-center pb-[18%]">
+                  {/* a dark pool first so the gold reads on bright scenes (owner: 42× was lost on Anubis), then the gold burst */}
+                  <span className="absolute size-[80%] rounded-full bg-[radial-gradient(closest-side,rgb(1_8_5/.78),rgb(1_8_5/.4)_55%,transparent)] motion-safe:animate-[win-burst_1.2s_ease-out_both]" />
+                  <span className="absolute size-[46%] rounded-full bg-[radial-gradient(closest-side,rgb(243_230_176/.22),transparent)] motion-safe:animate-[win-burst_1.2s_ease-out_both]" />
+                  <span className="relative rounded-[28px] bg-canvas/65 px-7 pt-3 pb-4 text-center shadow-e3 ring-1 ring-line-gold backdrop-blur-md motion-safe:animate-[win-pop_.7s_cubic-bezier(.2,1.6,.4,1)_both] sm:px-10">
+                    <span className="t-gold block font-display text-[72px] leading-none font-semibold [filter:drop-shadow(0_2px_0_rgb(1_8_5))_drop-shadow(0_0_14px_rgb(1_8_5/.9))_drop-shadow(0_6px_30px_rgb(0_0_0/.7))] sm:text-[120px] md:text-[150px]">{m.winX ?? "100×"}</span>
                     <span className="mt-1 block text-[12px] font-semibold tracking-[.5em] text-gold-hi sm:text-[16px]">BIG WIN</span>
                   </span>
                 </div>
               )}
               <div className={cn("absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4", lead ? "p-6 md:p-10" : "p-5 md:p-6")}>
                 <div className="max-w-[520px]">
-                  <p className="hidden text-[11px] font-semibold tracking-[.24em] text-gold uppercase sm:block">{m.culture}</p>
+                  {/* owner: no "Ramayana" eyebrow over "Tales of Ramayan"; the title already says it */}
+                  {m.id !== "ram" && <p className="hidden text-[11px] font-semibold tracking-[.24em] text-gold uppercase sm:block">{m.culture}</p>}
                   <h3 className={cn("mt-1 font-display leading-none", lead ? "text-[40px] md:text-[64px]" : "text-[32px] md:text-[36px]")}>{m.name}</h3>
                   <p className="mt-3 hidden text-[14px] leading-6 text-text/80 sm:block">{m.line}</p>
                 </div>
