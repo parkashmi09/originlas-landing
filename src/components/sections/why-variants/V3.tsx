@@ -1,5 +1,5 @@
+import { Icon3D } from "./Icon3D";
 import { ADVANTAGE, ADVANTAGES } from "@/lib/advantage";
-import { Mark } from "../WhyOriginals";
 
 // Comparison: each benefit as a row, our originals (gold check) against a typical third-party library (muted dash).
 export function WhyV3() {
@@ -25,7 +25,7 @@ export function WhyV3() {
               <tr key={a.mark} className="border-b border-line last:border-b-0">
                 <th scope="row" className="p-3 align-top font-normal sm:p-6">
                   <div className="flex gap-4">
-                    <Mark k={a.mark} className="mt-1 hidden size-6 shrink-0 text-gold sm:block" />
+                    <Icon3D k={a.mark} className="hidden size-14 shrink-0 sm:block" />
                     <div>
                       <p className="font-display text-[22px] leading-tight text-text sm:text-[26px]">{a.title}</p>
                       <p className="mt-1 text-[13px] leading-5 text-muted">{a.line}</p>

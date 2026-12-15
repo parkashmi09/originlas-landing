@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/brand/Logo";
 import { Reveal } from "@/components/Reveal";
+import { BackgroundFX } from "@/components/BackgroundFX";
 import { WhyV1 } from "@/components/sections/why-variants/V1";
 import { WhyV2 } from "@/components/sections/why-variants/V2";
 import { WhyV3 } from "@/components/sections/why-variants/V3";
@@ -22,6 +23,7 @@ export default function WhyPreview() {
   return (
     <main className="mx-auto max-w-[1380px] px-5 pb-24 md:px-8">
       <Reveal />
+      <BackgroundFX />
       <header className="flex items-center justify-between gap-4 py-6"><Logo /><span className="text-right text-[11px] tracking-[.3em] text-muted uppercase">Why Us · pick one</span></header>
       {VARIANTS.map(([title, note, el], i) => (
         <div key={title} className="border-t border-line py-14">

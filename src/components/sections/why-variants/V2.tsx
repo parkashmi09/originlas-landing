@@ -1,8 +1,8 @@
 "use client";
+import { Icon3D } from "./Icon3D";
 
 import { useRef } from "react";
 import { ADVANTAGE, ADVANTAGES } from "@/lib/advantage";
-import { Mark } from "../WhyOriginals";
 
 // Rail: tall cards on a scroll-snap track. Touch swipes natively; a mouse can drag it (pointer drag only for mice).
 export function WhyV2() {
@@ -39,7 +39,7 @@ export function WhyV2() {
             <li key={a.mark} className="relative flex min-h-[420px] w-[78vw] max-w-[320px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl bg-deep p-7 shadow-e2 ring-1 ring-line-gold select-none">
               <span aria-hidden="true" className="font-display text-[120px] leading-none text-transparent italic [-webkit-text-stroke:1px_var(--gold)]">{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <Mark k={a.mark} className="size-7 text-gold" />
+                <Icon3D k={a.mark} className="size-24" />
                 <h3 className="mt-5 font-display text-[32px] leading-tight text-text">{a.title}</h3>
                 <p className="mt-1 text-[11px] font-medium tracking-[.24em] text-gold uppercase">{a.label}</p>
                 <p className="mt-4 text-[14px] leading-6 text-muted">{a.line}</p>

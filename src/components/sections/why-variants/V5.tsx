@@ -1,7 +1,7 @@
+import { Icon3D } from "./Icon3D";
 import { Mark as Monogram } from "@/components/brand/Logo";
 import { ADVANTAGE, ADVANTAGES } from "@/lib/advantage";
 import { site } from "@/lib/site";
-import { Mark } from "../WhyOriginals";
 
 // Orbit: the monogram at the hub, six benefits round it on gold spokes (lg and up); phones get a stacked list.
 const R = 40; // radius in % of the orbit box
@@ -39,7 +39,7 @@ export function WhyV5() {
         <ul>
           {ADVANTAGES.map((a, i) => (
             <li key={a.mark} className="absolute w-[220px] -translate-1/2 rounded-2xl bg-surface/80 p-4 text-center shadow-e2 ring-1 ring-line-gold backdrop-blur" style={{ left: `${POS[i].x}%`, top: `${POS[i].y}%` }}>
-              <Mark k={a.mark} className="mx-auto size-6 text-gold" />
+              <Icon3D k={a.mark} className="mx-auto size-16" />
               <h3 className="mt-2 font-display text-[24px] leading-tight text-text">{a.title}</h3>
               <p className="mt-1 text-[12px] leading-5 text-muted">{a.line}</p>
             </li>
@@ -53,7 +53,7 @@ export function WhyV5() {
         <ul className="mx-auto mt-8 grid max-w-[640px] gap-3 sm:grid-cols-2">
           {ADVANTAGES.map((a) => (
             <li key={a.mark} className="flex gap-4 rounded-2xl bg-surface/60 p-5 ring-1 ring-line-gold">
-              <Mark k={a.mark} className="size-6 shrink-0 text-gold" />
+              <Icon3D k={a.mark} className="size-14 shrink-0" />
               <div>
                 <h3 className="font-display text-[22px] leading-tight text-text">{a.title}</h3>
                 <p className="mt-1 text-[13px] leading-5 text-muted">{a.line}</p>

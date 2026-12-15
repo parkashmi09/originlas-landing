@@ -1,5 +1,5 @@
+import { Icon3D } from "./Icon3D";
 import { ADVANTAGE, ADVANTAGES } from "@/lib/advantage";
-import { Mark } from "../WhyOriginals";
 
 // Statement rows: a huge serif title on the left, the line and mark on the right, gold rules between; rows rise in on scroll.
 export function WhyV4() {
@@ -20,7 +20,7 @@ export function WhyV4() {
               <span className="mr-4 align-top text-[14px] text-gold/70 italic tnum">{String(i + 1).padStart(2, "0")}</span>{a.title}
             </h3>
             <div className="flex gap-5">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full ring-1 ring-line-gold"><Mark k={a.mark} className="size-6 text-gold" /></span>
+              <span className="grid size-24 shrink-0 place-items-center"><Icon3D k={a.mark} className="size-24" /></span>
               <div>
                 <p className="text-[11px] font-medium tracking-[.24em] text-gold uppercase">{a.label}</p>
                 <p className="mt-2 text-[14px] leading-6 text-muted">{a.line}</p>
