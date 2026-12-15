@@ -46,3 +46,6 @@ next-env.d.ts
 .vercel
 .env*
 !.env.example
+
+# claude local tooling
+/.claude/
