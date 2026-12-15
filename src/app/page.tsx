@@ -10,7 +10,7 @@ import { Contact } from "@/components/sections/Contact";
 import { GameModalProvider } from "@/components/GameModal";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { BackgroundFX } from "@/components/BackgroundFX";
-import { Splash } from "@/components/Splash";
+import { Preloader } from "@/components/Preloader";
 
 // The home page, built section by section after each is approved on /preview (master prompt, Phase 4).
 export default function Home() {
@@ -18,8 +18,7 @@ export default function Home() {
     <>
       <BackgroundFX />
       <SmoothScroll />
-      {/* after SmoothScroll, so its effect finds Lenis to pause */}
-      <Splash />
+      <Preloader />
       <Reveal />
       <Header />
       <GameModalProvider>

@@ -3,7 +3,7 @@ import { MYTHOLOGY } from "@/lib/mythology";
 import { VIRTUALS } from "@/lib/virtuals";
 
 /**
- * Owner: after the splash, fetch every clip and picture in the background so nothing waits when it scrolls in. One clip at
+ * Owner: once the page has loaded, fetch every clip and picture in the background so nothing waits when it scrolls in. One clip at
  * a time at low priority, the device's own cut of each (phone or wide), and nothing on Save-Data or 2G.
  */
 export async function preloadAll() {
