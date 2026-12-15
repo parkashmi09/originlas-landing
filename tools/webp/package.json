@@ -1,0 +1,12 @@
+{
+  "name": "jf-webp-tools",
+  "private": true,
+  "type": "module",
+  "description": "Converts delivered PNG/JPG art to WebP and validates it (size, alpha, aspect).",
+  "scripts": {
+    "webp": "node convert.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}
