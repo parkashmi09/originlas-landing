@@ -24,7 +24,7 @@ export function Hero() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const p = Math.min(scrollY / innerHeight, 1);
-        stage.current?.style.setProperty("transform", `translate3d(0, ${p * 60}px, 0) scale(${1 - p * .12})`);
+        stage.current?.style.setProperty("transform", `translate3d(0, ${p * 60}px, 0)`);
         stage.current?.style.setProperty("opacity", String(1 - p * .6));
         copy.current?.style.setProperty("transform", `translate3d(0, ${p * -40}px, 0)`);
       });
@@ -47,7 +47,7 @@ export function Hero() {
   return (
     <section id="top" aria-label="Introduction" className="relative isolate min-h-[100svh] overflow-hidden">
       {/* the portal */}
-      <div ref={stage} className="absolute inset-0 -z-10 will-change-transform">
+      <div ref={stage} className="absolute inset-0 -z-10 will-change-transform [mask-image:linear-gradient(#000_70%,transparent)]">
         <div className="absolute inset-0 hidden md:block">
           <Image src={heroWeb} alt="" priority sizes="100vw" className="size-full object-cover object-[70%_50%] motion-safe:animate-[breathe_14s_ease-in-out_infinite_alternate]" />
           <HeroRings className="absolute top-1/2 left-[67%] aspect-square h-[92%] -translate-1/2 mix-blend-screen" />
@@ -58,7 +58,7 @@ export function Hero() {
         </div>
         <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--canvas)_8%,rgb(1_8_5/.6)_34%,transparent_56%)] md:block" />
         {/* into the next section through a dark emerald fade */}
-        <div className="absolute inset-x-0 bottom-0 h-[30%] bg-[linear-gradient(transparent,rgb(3_19_13/.85)_70%,var(--canvas))]" />
+        <div className="absolute inset-x-0 bottom-0 h-[30%] bg-[linear-gradient(transparent,rgb(1_8_5/.55)_60%,transparent)]" />
       </div>
 
       <div ref={copy} className="mx-auto flex min-h-[100svh] max-w-[1380px] flex-col px-5 pt-[calc(var(--header-h)+28px)] pb-24 md:justify-center md:px-8 md:pt-[var(--header-h)]">

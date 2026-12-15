@@ -1,0 +1,11 @@
+/* BackgroundFX (components/BackgroundFX): silk drift, glint twinkle, ring spin. Transform/opacity only. */
+.bgfx-glint, .bgfx-ribbon, .bgfx-spin { transform-box: fill-box; transform-origin: center; }
+.bgfx-glint { opacity: .5; }
+@media (prefers-reduced-motion: no-preference) {
+  .bgfx-ribbon { animation: bgfx-drift var(--dur, 44s) ease-in-out infinite alternate; animation-delay: var(--delay, 0s); }
+  .bgfx-glint { animation: bgfx-twinkle var(--dur, 5s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+  .bgfx-spin { animation: bgfx-spin 90s linear infinite; }
+}
+@keyframes bgfx-drift { from { transform: translate(-2%, -1%) rotate(-1.5deg); } to { transform: translate(2%, 1.5%) rotate(1.5deg); } }
+@keyframes bgfx-twinkle { 0%, 100% { opacity: .15; transform: scale(.55); } 50% { opacity: .9; transform: scale(1); } }
+@keyframes bgfx-spin { to { transform: rotate(360deg); } }
