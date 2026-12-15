@@ -6,7 +6,7 @@ import anubis from "@assets/mythology/oryva-myth-anubis-v1.webp";
 
 // The Mythology collection: one game per culture, shown as cinematic panels (owner). `video` takes a Flow clip that
 // plays over the still once one is approved.
-export type Myth = { id: string; culture: string; name: string; line: string; art: StaticImageData; video?: string; videoPhone?: string; winAt?: number };
+export type Myth = { id: string; culture: string; name: string; line: string; art: StaticImageData; video?: string; videoPhone?: string; winAt?: number; winX?: string };
 
 export const MYTHOLOGY: Myth[] = [
   { id: "ram", culture: "Ramayana", name: "Tales of Ramayan", line: "The arrow that ended an age — a 3D epic of courage and dharma.", art: ram, video: "/media/oryva-myth-ram-v1.mp4", winAt: 9.6 },

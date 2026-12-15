@@ -37,7 +37,7 @@ export function Mythology() {
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid place-items-center">
                   <span className="absolute size-[46%] max-h-full rounded-full bg-[radial-gradient(closest-side,rgb(243_230_176/.55),transparent)] motion-safe:animate-[win-burst_1.2s_ease-out_both]" />
                   <span className="relative text-center motion-safe:animate-[win-pop_.7s_cubic-bezier(.2,1.6,.4,1)_both]">
-                    <span className="t-gold block font-display text-[64px] leading-none font-semibold drop-shadow-[0_6px_30px_rgb(0_0_0/.6)] sm:text-[120px] md:text-[150px]">100×</span>
+                    <span className="t-gold block font-display text-[64px] leading-none font-semibold drop-shadow-[0_6px_30px_rgb(0_0_0/.6)] sm:text-[120px] md:text-[150px]">{m.winX ?? "100×"}</span>
                     <span className="mt-1 block text-[12px] font-semibold tracking-[.5em] text-gold-hi sm:text-[16px]">BIG WIN</span>
                   </span>
                 </div>
