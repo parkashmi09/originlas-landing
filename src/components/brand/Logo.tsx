@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
- * ORYVA marks: three concepts of the "O" monogram for the owner to pick on /preview (master prompt: two interconnected
+ * The brand marks: three concepts of the "O" monogram for the owner to pick on /preview (master prompt: two interconnected
  * geometric curves or ribbons; originality, motion, worlds coming together; no crowns, suits, chips or dice).
  *   twin    two arcs that interlock, each breaking where the other passes over it
  *   ribbon  one band folded into a loop, its fold catching the light

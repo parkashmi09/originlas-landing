@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { NAV } from "@/lib/nav";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -29,7 +30,7 @@ export function Header() {
     <header className={cn("fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 motion-safe:animate-[fade-down_.8s_var(--ease-out)_both]",
       scrolled ? "bg-canvas/75 shadow-[0_1px_0_rgb(217_194_126/.14)] backdrop-blur-md" : "bg-transparent")}>
       <div className="mx-auto flex h-[var(--header-h)] max-w-[1380px] items-center gap-6 px-5 md:px-8">
-        <a href="#top" aria-label="ORYVA home" className="py-2"><Logo /></a>
+        <a href="#top" aria-label={`${site.name} home`} className="py-2"><Logo /></a>
         <nav aria-label="Main" className="ml-auto hidden items-center gap-8 lg:flex">
           {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} className={cn("relative py-3 text-[12px] font-medium tracking-[.16em] uppercase transition-colors",

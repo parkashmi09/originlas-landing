@@ -1,8 +1,9 @@
 // The brand lives only here (master prompt: changing the name must not mean rewriting components).
-// ORYVA is a working name, not a cleared trademark; the alternatives were VELQO and AURVEX.
+// ORIGO (Latin "origin, source": a synonym for original, owner's choice of direction) replaced the working name ORYVA.
+// Not a cleared trademark.
 export const site = {
-  name: "ORYVA",
+  name: "ORIGO",
   descriptor: "Original Games Studio",
   tagline: "Original by Design. Exceptional by Experience.",
-  description: "ORYVA builds original 2D and 3D casino games, mythology worlds and virtual sports for operators.",
+  description: "ORIGO builds original 2D and 3D casino games, mythology worlds and virtual sports for operators.",
 };
