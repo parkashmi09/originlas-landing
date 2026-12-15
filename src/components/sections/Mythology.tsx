@@ -19,12 +19,8 @@ export function Mythology() {
   const modal = useGameModal();
   return (
     <section id="mythology" aria-label="Mythology games" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
-      <p data-reveal="" className="kicker" style={{ "--i": 0 } as React.CSSProperties}>Mythology Collection</p>
-      <h2 data-reveal="" style={{ "--i": 1 } as React.CSSProperties} className="t-silver mt-4 font-display text-[40px] leading-[1] md:text-[64px]">
-        Legends, Reimagined. <span className="t-gold block italic">Four worlds. One studio.</span>
-      </h2>
 
-      <div className="mt-12 grid gap-5 md:grid-cols-3 md:gap-6">
+      <div className="grid gap-5 md:grid-cols-3 md:gap-6">
         {MYTHOLOGY.map((m, i) => {
           const lead = i === 0;
           return (
