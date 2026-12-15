@@ -16,14 +16,14 @@ import teenpatti3d from "@assets/originals/oryva-original-teenpatti-3d-v1.webp";
 // The six Originals (master prompt, section 10). Every game has a 2D and a 3D look (owner: a 2D/3D switch, the 2D
 // views play through first, then the 3D ones). `video` takes an 8-second Flow clip per look once one is approved.
 export type View = "2d" | "3d";
-export type Original = { id: string; name: string; line: string; art: Record<View, StaticImageData>; video?: Partial<Record<View, string>>; only?: View };
+export type Original = { id: string; name: string; line: string; art: Record<View, StaticImageData>; video?: Partial<Record<View, string>>; only?: View; win?: { at: number; x: string } };
 
 export const ORIGINALS: Original[] = [
-  { id: "crash", name: "Crash", line: "A fast-moving experience presented through a futuristic sense of speed and momentum.", art: { "2d": crash2d, "3d": crash3d }, video: { "3d": "/media/oryva-original-crash-3d-v1.mp4" } },
+  { id: "crash", name: "Crash", line: "A fast-moving experience presented through a futuristic sense of speed and momentum.", art: { "2d": crash2d, "3d": crash3d }, video: { "3d": "/media/oryva-original-crash-3d-v2.mp4" }, win: { at: 3.2, x: "24.50×" } },
   { id: "wheel", name: "Wheel", line: "A gleaming fortune wheel where every spin lands on a new multiplier.", art: { "2d": wheel2d, "3d": wheel3d }, video: { "3d": "/media/oryva-original-wheel-3d-v1.mp4" } },
   { id: "keno", name: "Keno", line: "Pick your numbers, watch the draw light them up one by one.", art: { "2d": keno2d, "3d": keno3d }, video: { "3d": "/media/oryva-original-keno-3d-v1.mp4" } },
   { id: "mines", name: "Mines", line: "A clean, suspense-driven discovery game built around hidden surprises.", art: { "2d": mines2d, "3d": mines3d }, video: { "3d": "/media/oryva-original-mines-3d-v1.mp4" } },
-  { id: "dice", name: "Dice", line: "A timeless dice experience with a refined and minimal visual identity.", art: { "2d": dice2d, "3d": dice3d }, video: { "3d": "/media/oryva-original-dice-3d-v1.mp4" } },
+  { id: "dice", name: "Dice", line: "A timeless dice experience with a refined and minimal visual identity.", art: { "2d": dice2d, "3d": dice3d }, video: { "3d": "/media/oryva-original-dice-3d-v2.mp4" } },
   { id: "plinko", name: "Plinko", line: "A familiar drop-and-discover experience reimagined with cinematic precision.", art: { "2d": plinko2d, "3d": plinko3d }, video: { "3d": "/media/oryva-original-plinko-3d-v1.mp4" } },
   // Teen Patti is 3D only (owner): it joins the 3D tour, never the 2D one
   { id: "teenpatti", name: "Teen Patti", line: "Our 3D multiplayer Teen Patti table with a live dealer and the classic three-card game.", art: { "2d": teenpatti3d, "3d": teenpatti3d }, video: { "3d": "/media/oryva-original-teenpatti-3d-v1.mp4" }, only: "3d" },

@@ -20,7 +20,7 @@ export function Contact() {
   const [sent, setSent] = useState(false);
 
   return (
-    <section id="contact" aria-label="Partner with us" className="relative mx-auto max-w-[1380px] scroll-mt-[calc(var(--header-h)+16px)] px-5 pt-24 pb-10 md:px-8 md:pt-32">
+    <section id="contact" aria-label="Partner with us" className="relative mx-auto max-w-[1380px] scroll-mt-[calc(var(--header-h)+16px)] px-5 pt-14 pb-10 md:px-8 md:pt-20">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
           <p data-reveal="" className="kicker" style={{ "--i": 0 } as React.CSSProperties}>Partner With Us</p>

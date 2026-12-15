@@ -23,7 +23,7 @@ export default function Home() {
       <main>
         <Hero />
         {/* Why Us: Variation 5 (orbit) from /preview/why, owner's pick */}
-        <div id="advantage" className="mx-auto max-w-[1380px] scroll-mt-[calc(var(--header-h)+16px)] py-8 md:px-3"><WhyV5 /></div>
+        <div id="advantage" className="mx-auto max-w-[1380px] scroll-mt-[calc(var(--header-h)+16px)] md:px-3"><WhyV5 /></div>
         <Originals />
         <Mythology />
         <VirtualSports />

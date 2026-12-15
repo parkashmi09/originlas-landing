@@ -23,7 +23,7 @@ export function WhyV5() {
   }, [hold]);
   const ease = "transform 1.1s cubic-bezier(.65,0,.35,1)";
   return (
-    <section aria-label="Why original games, orbit" className="relative isolate overflow-hidden px-5 py-20 md:px-10">
+    <section aria-label="Why original games, orbit" className="relative isolate overflow-hidden px-5 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-[680px] text-center">
         <p className="kicker">{ADVANTAGE.eyebrow}</p>
         <h2 className="t-silver mt-4 font-display text-[40px] leading-[1.02] sm:text-[56px]">{ADVANTAGE.title} <span className="t-gold block italic">{ADVANTAGE.titleGold}</span></h2>
@@ -63,20 +63,36 @@ export function WhyV5() {
         </ul>
       </div>
 
-      {/* phones and tablets: the hub on top, the six stacked below it */}
-      <div className="mt-12 lg:hidden">
-        <div className="mx-auto grid size-32 place-items-center rounded-full bg-deep shadow-e3 ring-1 ring-line-gold"><Monogram kind="twin" className="size-16" /></div>
-        <ul className="mx-auto mt-8 grid max-w-[640px] gap-3 sm:grid-cols-2">
-          {ADVANTAGES.map((a) => (
-            <li key={a.mark} className="flex gap-4 rounded-2xl bg-surface/60 p-5 ring-1 ring-line-gold">
-              <Icon3D k={a.mark} className="size-14 shrink-0" />
-              <div>
-                <h3 className="font-display text-[22px] leading-tight text-text">{a.title}</h3>
-                <p className="mt-1 text-[13px] leading-5 text-muted">{a.line}</p>
+      {/* phones and tablets: a small orbit of the six icons turning with the desktop one; the one at the top is told below */}
+      <div className="mt-10 lg:hidden">
+        <div className="relative mx-auto aspect-square w-full max-w-[340px]">
+          <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full text-gold" style={{ transform: `rotate(${-step * 60}deg)`, transition: ease }}>
+            {POS.map((p, i) => <line key={i} x1="50" y1="50" x2={p.x} y2={p.y} stroke="currentColor" strokeOpacity=".35" strokeWidth=".3" />)}
+            <circle cx="50" cy="50" r={R} fill="none" stroke="currentColor" strokeOpacity=".2" strokeWidth=".3" />
+          </svg>
+          <div className="absolute top-1/2 left-1/2 grid size-[30%] -translate-1/2 place-items-center rounded-full bg-deep shadow-e3 ring-1 ring-line-gold"><Monogram kind="twin" className="size-12" /></div>
+          {ADVANTAGES.map((a, i) => {
+            const deg = (i - step) * 60;
+            const top = (((i - step) % 6) + 6) % 6 === 0;
+            return (
+              <div key={a.mark} aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ transform: `rotate(${deg}deg)`, transition: ease }}>
+                <div className={`absolute grid size-[22%] place-items-center rounded-full bg-surface/90 shadow-e2 ring-1 transition-[box-shadow,scale] duration-700 ${top ? "scale-115 ring-gold shadow-[0_0_28px_rgb(243_230_176/.35)]" : "ring-line-gold"}`}
+                  style={{ left: "50%", top: `${50 - R}%`, transform: `translate(-50%,-50%) rotate(${-deg}deg)`, transition: ease }}>
+                  <Icon3D k={a.mark} className="size-[78%]" />
+                </div>
               </div>
-            </li>
-          ))}
-        </ul>
+            );
+          })}
+        </div>
+        {(() => {
+          const a = ADVANTAGES[(((step % 6) + 6) % 6)];
+          return (
+            <div key={step} aria-live="polite" className="mx-auto mt-6 min-h-[150px] max-w-[420px] rounded-2xl bg-surface/60 p-5 text-center ring-1 ring-line-gold motion-safe:animate-[fade-down_.5s_ease-out_both]">
+              <h3 className="font-display text-[26px] leading-tight text-text">{a.title}</h3>
+              <p className="mt-2 text-[14px] leading-6 text-muted">{a.line}</p>
+            </div>
+          );
+        })()}
       </div>
     </section>
   );

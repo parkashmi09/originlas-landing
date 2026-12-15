@@ -19,7 +19,7 @@ export function Mythology() {
   useEffect(() => { const q = matchMedia("(max-width: 639px)"); const on = () => setPhone(q.matches); on(); q.addEventListener("change", on); return () => q.removeEventListener("change", on); }, []);
   const modal = useGameModal();
   return (
-    <section id="mythology" aria-label="Mythology games" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
+    <section id="mythology" aria-label="Mythology games" className="relative mx-auto max-w-[1380px] px-5 py-14 md:px-8 md:py-20">
 
       <div className="grid gap-5 md:grid-cols-3 md:gap-6">
         {MYTHOLOGY.map((m, i) => {

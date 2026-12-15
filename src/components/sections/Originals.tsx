@@ -18,6 +18,7 @@ const STEP = { "2d": 7000, "3d": 4200 }; // ms each game holds the stage; 2D lon
 export function Originals() {
   const [view, setView] = useState<View>("2d");
   const [at, setAt] = useState(0);
+  const [win, setWin] = useState(false);
   const [held, setHeld] = useState(false);
   // games marked `only` sit in one look's tour (Teen Patti is 3D only)
   const list = ORIGINALS.filter((g) => !g.only || g.only === view);
@@ -46,7 +47,7 @@ export function Originals() {
   const Screen = GAME_SCREENS[game.id];
 
   return (
-    <section id="originals" aria-label="The Originals collection" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
+    <section id="originals" aria-label="The Originals collection" className="relative mx-auto max-w-[1380px] px-5 py-14 md:px-8 md:py-20">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="kicker">The Originals Collection</p>
@@ -78,7 +79,20 @@ export function Originals() {
                   // the game screen, mounted only while it holds the stage; it ends above the caption
                   on && Screen && <div role="img" aria-label={`${g.name}, 2D game screen, demo`} className="absolute inset-0 [--game-pb:92px] md:[--game-pb:116px]"><Screen /></div>
                 ) : on && video ? (
-                  <><video key={video} src={video} poster={g.art[v].src} muted loop playsInline autoPlay preload="metadata" className="size-full object-cover" /><LiveTag /></>
+                  <>
+                    <video key={video} src={video} poster={g.art[v].src} muted loop playsInline autoPlay preload="metadata" className="size-full object-cover"
+                      onTimeUpdate={g.win ? (e) => setWin(e.currentTarget.currentTime >= g.win!.at) : undefined} />
+                    <LiveTag />
+                    {/* owner: where the round bursts, the win and its multiplier */}
+                    {g.win && win && (
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[58%] grid place-items-center">
+                        <span className="flex items-baseline gap-3 rounded-full bg-canvas/80 px-6 py-2.5 shadow-e3 ring-1 ring-line-gold backdrop-blur-sm motion-safe:animate-[win-pop_.7s_cubic-bezier(.2,1.6,.4,1)_both] sm:px-8 sm:py-3">
+                          <span className="text-[11px] font-semibold tracking-[.4em] text-gold-hi sm:text-[13px]">YOU WIN</span>
+                          <span className="t-gold font-display text-[30px] leading-none font-semibold sm:text-[44px]">{g.win.x}</span>
+                        </span>
+                      </div>
+                    )}
+                  </>
                 ) : (
                   <Image src={g.art[v]} alt={on ? `${g.name}, 3D view` : ""} sizes="(min-width: 1024px) 800px, 100vw"
                     className={cn("size-full object-cover", on && "motion-safe:animate-[orbit-3d_8s_ease-in-out_infinite_alternate]")} />

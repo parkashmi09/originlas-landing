@@ -42,7 +42,7 @@ export function JumboFlush() {
   const open = () => modal.open({ title: g.name, kicker: "Teen Patti · 3D multiplayer", line: g.line, image: g.art });
 
   return (
-    <section id="teenpatti" aria-label="Teen Patti games" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
+    <section id="teenpatti" aria-label="Teen Patti games" className="relative mx-auto max-w-[1380px] px-5 py-14 md:px-8 md:py-20">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p data-reveal="" className="kicker" style={{ "--i": 0 } as React.CSSProperties}>Teen Patti Collection</p>
