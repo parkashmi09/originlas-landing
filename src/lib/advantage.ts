@@ -1,11 +1,10 @@
 // Section 02 copy (master prompt, section 9) and the hero's benefit strip. Compliance (section 22): RTP stays "XX%"
 // with a Sample tag, No GGR is a proposed model subject to terms, and no integration time, certification or figure.
-import { site } from "@/lib/site";
 
 export type MarkKey = "ggr" | "rtp" | "api" | "fair" | "brand" | "mobile";
 
 export const ADVANTAGE = {
-  eyebrow: `The ${site.name} Advantage`,
+  eyebrow: "Why Us",
   title: "Original Thinking.",
   titleGold: "Operator-First Design.",
   line: "Distinctive gaming experiences designed around the needs of operators, with a focus on flexibility, performance and seamless integration.",

@@ -1,10 +1,8 @@
 import "./why.css";
-import { useId } from "react";
 import { ADVANTAGE, ADVANTAGES, type MarkKey } from "@/lib/advantage";
-import { cn } from "@/lib/utils";
 
 /**
- * Section 02, Why Original Games (master prompt, section 9): editorial, not a card grid. The headline and an RTP dial
+ * Section 02, Why Original Games (master prompt, section 9): editorial, not a card grid. The headline (owner: no RTP dial)
  * sit on the left, the operator benefits run down the right as a numbered list on thin gold rules. When a block comes
  * into view (Reveal sets data-in) the dial's arc sweeps round and each rule extends; a glint then travels the rules.
  * The dial reads "XX%" with a Sample tag: the arc is decoration, never a value. Phones stack the two columns.
@@ -21,9 +19,6 @@ export function WhyOriginals() {
             {ADVANTAGE.title} <span className="t-gold block italic">{ADVANTAGE.titleGold}</span>
           </h2>
           <p data-reveal="" style={{ "--i": 2 } as React.CSSProperties} className="mt-6 max-w-[440px] text-[15px] leading-7 text-text/80">{ADVANTAGE.line}</p>
-          <div data-reveal="" style={{ "--i": 3 } as React.CSSProperties} className="group mt-12 lg:mt-16">
-            <RtpDial />
-          </div>
         </div>
 
         <ol className="self-center border-b border-line-gold">
@@ -48,37 +43,6 @@ export function WhyOriginals() {
   );
 }
 
-/** The RTP dial: a ticked ring turning slowly, a gold arc that sweeps in, and "XX%" with its Sample tag in the middle. */
-function RtpDial() {
-  const g = useId();
-  return (
-    <div className="relative mx-auto aspect-square w-[min(100%,320px)] lg:mx-0">
-      <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
-        <defs>
-          <linearGradient id={`${g}a`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" style={{ stopColor: "var(--gold-hi)" }} />
-            <stop offset="1" style={{ stopColor: "var(--gold)", stopOpacity: .55 }} />
-          </linearGradient>
-        </defs>
-        <g className="origin-center motion-safe:animate-[spin_120s_linear_infinite]">
-          {Array.from({ length: 60 }, (_, t) => (
-            <line key={t} x1="100" y1="2" x2="100" y2={t % 5 ? 6 : 10} transform={`rotate(${t * 6} 100 100)`} className={cn("stroke-gold", t % 5 ? "opacity-25" : "opacity-60")} strokeWidth=".6" />
-          ))}
-        </g>
-        <circle cx="100" cy="100" r="86" fill="none" className="stroke-line-gold opacity-40" strokeWidth="1" />
-        <circle cx="100" cy="100" r="86" fill="none" stroke={`url(#${g}a)`} strokeWidth="3" strokeLinecap="round" pathLength="100" strokeDasharray="100" strokeDashoffset="25" transform="rotate(-90 100 100)"
-          className="motion-safe:group-data-[in]:animate-[dial-sweep_2s_cubic-bezier(.16,1,.3,1)_.5s_both]" />
-        <circle cx="14" cy="100" r="4" className="fill-gold-hi motion-safe:group-data-[in]:animate-[dial-tip_.6s_ease-out_2.1s_both]" />
-        <circle cx="100" cy="100" r="64" fill="none" className="stroke-line" strokeWidth="1" />
-      </svg>
-      <div className="absolute inset-0 grid place-content-center justify-items-center text-center">
-        <p className="text-[11px] font-medium tracking-[.32em] text-muted uppercase">RTP</p>
-        <p className="t-gold tnum mt-1 font-display text-[64px] leading-none sm:text-[76px]">XX%</p>
-        <p className="mt-3 rounded-full px-3 py-1 text-[11px] font-medium tracking-[.2em] text-gold uppercase ring-1 ring-line-gold">Sample</p>
-      </div>
-    </div>
-  );
-}
 
 /** The benefit marks: 24px, thin gold strokes in currentColor (also used by HeroBenefits). */
 export function Mark({ k, className }: { k: MarkKey; className?: string }) {
