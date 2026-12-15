@@ -14,6 +14,7 @@ export function SmoothScroll() {
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenis = reduced ? null : new Lenis({ autoRaf: true, lerp: 0.09, prevent: (node) => !!node.closest("[role=dialog]") });
+    (window as Window & { lenis?: Lenis }).lenis = lenis ?? undefined; // sections that scroll the page themselves use it too
 
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href^="#"]');

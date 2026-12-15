@@ -25,7 +25,20 @@ export function VirtualSports() {
     return () => clearInterval(t);
   }, [held]);
 
-  const pick = (i: number) => { setHeld(true); setAt((i + VIRTUALS.length) % VIRTUALS.length); };
+  const pick = (i: number) => {
+    setHeld(true);
+    setAt((i + VIRTUALS.length) % VIRTUALS.length);
+    // owner: on phones and tablets (stacked layout) a picked sport scrolls down to its preview, so it is seen whole
+    if (!matchMedia("(max-width: 1023px)").matches) return;
+    requestAnimationFrame(() => {
+      const el = document.getElementById("vs-panel");
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 64) - 12;
+      const lenis = (window as Window & { lenis?: { scrollTo: (y: number) => void } }).lenis;
+      if (lenis) lenis.scrollTo(top);
+      else scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  };
 
   return (
     <section id="virtual" aria-label="Virtual sports" className="relative mx-auto grid max-w-[1380px] grid-cols-[minmax(0,1fr)] items-start gap-10 px-5 py-14 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-14 lg:py-20">
