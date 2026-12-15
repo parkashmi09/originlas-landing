@@ -10,7 +10,7 @@ export type Myth = { id: string; culture: string; name: string; line: string; ar
 
 export const MYTHOLOGY: Myth[] = [
   { id: "ram", culture: "Ramayana", name: "Tales of Ramayan", line: "The arrow that ended an age — a 3D epic of courage and dharma.", art: ram, video: "/media/oryva-myth-ram-v1.mp4", winAt: 9.6 },
-  { id: "wukong", culture: "China", name: "Monkey King", line: "The pillar that held the Eastern Sea shrinks into his staff — a Journey to the West epic.", art: wukong, video: "/media/oryva-myth-wukong-v3.mp4", videoPhone: "/media/oryva-myth-wukong-phone-v3.mp4", winAt: 6.7, winX: "72×" },
-  { id: "kitsune", culture: "Japan", name: "Kitsune", line: "A tail for every hundred years; at nine, the fox turns celestial.", art: kitsune, video: "/media/oryva-myth-kitsune-v3.mp4", videoPhone: "/media/oryva-myth-kitsune-phone-v3.mp4", winAt: 6.0, winX: "99×" },
-  { id: "anubis", culture: "Egypt", name: "Anubis", line: "The heart weighed against Ma'at's feather; balance opens the Field of Reeds.", art: anubis, video: "/media/oryva-myth-anubis-v3.mp4", videoPhone: "/media/oryva-myth-anubis-phone-v3.mp4", winAt: 6.0, winX: "42×" },
+  { id: "wukong", culture: "China", name: "Monkey King", line: "His staff from the Dragon King’s sea, then the White Bone Demon falls to it.", art: wukong, video: "/media/oryva-myth-wukong-v4.mp4", videoPhone: "/media/oryva-myth-wukong-phone-v4.mp4", winAt: 9.8, winX: "72×" },
+  { id: "kitsune", culture: "Japan", name: "Kitsune", line: "Nine tails, then Miura-no-suke’s arrow — Tamamo-no-Mae becomes the Killing Stone.", art: kitsune, video: "/media/oryva-myth-kitsune-v4.mp4", videoPhone: "/media/oryva-myth-kitsune-phone-v4.mp4", winAt: 10.1, winX: "99×" },
+  { id: "anubis", culture: "Egypt", name: "Anubis", line: "Set comes as a leopard and is branded; then the heart is weighed against Ma’at’s feather.", art: anubis, video: "/media/oryva-myth-anubis-v4.mp4", videoPhone: "/media/oryva-myth-anubis-phone-v4.mp4", winAt: 9.5, winX: "42×" },
 ];
