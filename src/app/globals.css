@@ -92,3 +92,7 @@ button { cursor: pointer; }
 @keyframes drift-2d { from { transform: scale(1.02) translateX(-1.2%); } to { transform: scale(1.08) translateX(1.2%); } }
 @keyframes orbit-3d { from { transform: perspective(1200px) rotateY(-4deg) rotateX(2deg) scale(1.04); } to { transform: perspective(1200px) rotateY(4deg) rotateX(-1deg) scale(1.1); } }
 @keyframes fill-x { from { transform: scaleX(0); } }
+
+/* Tales of Ramayan big-win moment (components/sections/Mythology) */
+@keyframes win-pop { 0% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes win-burst { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; } 100% { opacity: .5; transform: scale(1.6); } }

@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
  */
 export function Mythology() {
   // phones play the tall 9:16 cut of each clip (owner: separate phone videos)
+  const [win, setWin] = useState(false);
   const [phone, setPhone] = useState(false);
   useEffect(() => { const q = matchMedia("(max-width: 639px)"); const on = () => setPhone(q.matches); on(); q.addEventListener("change", on); return () => q.removeEventListener("change", on); }, []);
   const modal = useGameModal();
@@ -31,8 +32,18 @@ export function Mythology() {
               className={cn("group relative isolate overflow-hidden rounded-[28px] bg-deep shadow-e3", lead ? "aspect-video md:col-span-3 md:aspect-[21/9]" : "aspect-[4/5] md:aspect-[4/5] lg:aspect-[3/4]")}>
               <Image src={m.art} alt={`${m.name}, ${m.culture}`} sizes={lead ? "(min-width: 1380px) 1320px, 100vw" : "(min-width: 768px) 33vw, 100vw"}
                 className="absolute inset-0 -z-10 size-full object-cover motion-safe:animate-[drift-2d_18s_ease-in-out_infinite_alternate]" />
-              {m.video && <video key={phone ? "p" : "w"} src={phone && m.videoPhone ? m.videoPhone : m.video} poster={m.art.src} muted loop playsInline autoPlay preload="metadata" className="absolute inset-0 -z-10 size-full object-cover" />}
+              {m.video && <video key={phone ? "p" : "w"} onTimeUpdate={m.winAt ? (e) => setWin(e.currentTarget.currentTime >= m.winAt!) : undefined} src={phone && m.videoPhone ? m.videoPhone : m.video} poster={m.art.src} muted loop playsInline autoPlay preload="metadata" className="absolute inset-0 -z-10 size-full object-cover" />}
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(1_8_5/.9))]" />
+              {/* Tales of Ramayan: the moment Ravan falls, a big-win burst (owner: "100x mil gaya" type) */}
+              {m.winAt && win && (
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid place-items-center">
+                  <span className="absolute size-[46%] max-h-full rounded-full bg-[radial-gradient(closest-side,rgb(243_230_176/.55),transparent)] motion-safe:animate-[win-burst_1.2s_ease-out_both]" />
+                  <span className="relative text-center motion-safe:animate-[win-pop_.7s_cubic-bezier(.2,1.6,.4,1)_both]">
+                    <span className="t-gold block font-display text-[64px] leading-none font-semibold drop-shadow-[0_6px_30px_rgb(0_0_0/.6)] sm:text-[120px] md:text-[150px]">100×</span>
+                    <span className="mt-1 block text-[12px] font-semibold tracking-[.5em] text-gold-hi sm:text-[16px]">BIG WIN</span>
+                  </span>
+                </div>
+              )}
               <div className={cn("absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4", lead ? "p-6 md:p-10" : "p-5 md:p-6")}>
                 <div className="max-w-[520px]">
                   <p className="hidden text-[11px] font-semibold tracking-[.24em] text-gold uppercase sm:block">{m.culture}</p>
