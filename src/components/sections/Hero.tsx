@@ -61,7 +61,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-[30%] bg-[linear-gradient(transparent,rgb(1_8_5/.55)_60%,transparent)]" />
       </div>
 
-      <div ref={copy} className="mx-auto flex min-h-[100svh] max-w-[1380px] flex-col px-5 pt-[calc(var(--header-h)+28px)] pb-24 md:justify-center md:px-8 md:pt-[var(--header-h)]">
+      <div ref={copy} className="mx-auto flex min-h-[100svh] max-w-[1380px] flex-col px-5 pt-[calc(var(--header-h)+28px)] pb-4 md:justify-center md:pb-24 md:px-8 md:pt-[var(--header-h)]">
         <div className="md:w-[46%] lg:w-[42%]">
           <p data-reveal="" className="kicker" style={{ "--i": 0 } as React.CSSProperties}>{site.descriptor}</p>
           <h1 data-reveal="" style={{ "--i": 1 } as React.CSSProperties} className="t-silver mt-4 font-display text-[44px] leading-[.98] sm:text-[56px] lg:text-[76px] xl:text-[88px]">

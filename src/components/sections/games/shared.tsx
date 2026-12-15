@@ -18,9 +18,10 @@ export function Frame({ panel, bottom, children }: { panel: ReactNode; bottom?: 
     <div aria-hidden="true" className="g-screen @container absolute inset-0 select-none text-text">
       <div className={cn("absolute inset-0 flex gap-[1.6cqw] p-[2cqw] text-[clamp(10px,1.35cqw,13px)] pb-[var(--game-pb,2cqw)]", bottom && "flex-col-reverse")}>
         <div className={cn("g-glass hidden shrink-0 gap-[1.4cqw] p-[1.8cqw] @min-[520px]:flex", bottom ? "items-end" : "w-[29%] flex-col")}>{panel}</div>
-        <div className="g-glass relative min-h-0 min-w-0 flex-1 overflow-hidden [container-type:size]">
-          {children}
-          <span className="absolute top-[2.5cqmin] right-[2.5cqmin] rounded-full bg-deep/80 px-2 py-0.5 flex items-center gap-1 text-[9px] font-semibold tracking-[.2em] text-text uppercase shadow-[inset_0_0_0_1px_var(--line-gold)]"><span className="vs-dot size-1 rounded-full bg-[#e5484d]" />Live preview</span>
+        <div className="g-glass flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          {/* the tag has its own row, so it never sits on the game (owner: it covered Crash's chips on phones) */}
+          <div className="flex shrink-0 justify-end px-2 pt-1.5"><span className="flex items-center gap-1 rounded-full bg-deep/80 px-2 py-0.5 text-[9px] font-semibold tracking-[.2em] text-text uppercase shadow-[inset_0_0_0_1px_var(--line-gold)]"><span className="vs-dot size-1 rounded-full bg-[#e5484d]" />Live preview</span></div>
+          <div className="relative min-h-0 flex-1 [container-type:size]">{children}</div>
         </div>
       </div>
     </div>

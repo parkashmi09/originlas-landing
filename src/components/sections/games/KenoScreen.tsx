@@ -39,7 +39,8 @@ export function KenoScreen() {
     </>}>
       <div className="absolute inset-0 flex flex-col justify-center gap-[3cqh] px-[5cqw] py-[5cqh]">
         <p className="tnum text-center text-[1.05em] font-semibold text-muted">Hits <span className="text-gold-hi">{hits}</span> / {DRAWS}</p>
-        <div className="mx-auto grid aspect-[8/5] max-h-[62cqh] w-full max-w-[88cqw] grid-cols-8 gap-[1.2cqmin]">
+        {/* width from both axes so the 8:5 grid never outgrows its box (it ran into the pay row on square stages) */}
+        <div className="mx-auto grid aspect-[8/5] w-[min(88cqw,99cqh)] grid-cols-8 gap-[1.2cqmin]">
           {Array.from({ length: 40 }, (_, i) => i + 1).map((n) => {
             const picked = s.picks.includes(n), on = drawn.includes(n), hit = on && picked;
             return (

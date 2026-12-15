@@ -23,7 +23,7 @@ export function WhyV5() {
   }, [hold]);
   const ease = "transform 1.1s cubic-bezier(.65,0,.35,1)";
   return (
-    <section aria-label="Why original games, orbit" className="relative isolate overflow-hidden px-5 py-14 md:px-10 md:py-20">
+    <section aria-label="Why original games, orbit" className="relative isolate overflow-hidden px-5 pt-6 pb-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-[680px] text-center">
         <p className="kicker">{ADVANTAGE.eyebrow}</p>
         <h2 className="t-silver mt-4 font-display text-[40px] leading-[1.02] sm:text-[56px]">{ADVANTAGE.title} <span className="t-gold block italic">{ADVANTAGE.titleGold}</span></h2>

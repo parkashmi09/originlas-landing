@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Phone } from "@/components/sections/virtual/Phone";
 import { Feed, still, useClock, useFlash } from "@/components/sections/virtual/shared";
 import { SportPicker } from "@/components/sections/virtual/SportPicker";
+import { revealOnStack } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 import { VIRTUALS, type Virtual } from "@/lib/virtuals";
 
@@ -28,16 +29,7 @@ export function VirtualSports() {
   const pick = (i: number) => {
     setHeld(true);
     setAt((i + VIRTUALS.length) % VIRTUALS.length);
-    // owner: on phones and tablets (stacked layout) a picked sport scrolls down to its preview, so it is seen whole
-    if (!matchMedia("(max-width: 1023px)").matches) return;
-    requestAnimationFrame(() => {
-      const el = document.getElementById("vs-panel");
-      if (!el) return;
-      const top = el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 64) - 12;
-      const lenis = (window as unknown as { origoLenis?: { scrollTo: (y: number) => void } | null }).origoLenis;
-      if (lenis) lenis.scrollTo(top);
-      else scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    });
+    revealOnStack("vs-panel");
   };
 
   return (
