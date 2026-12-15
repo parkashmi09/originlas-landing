@@ -1,6 +1,7 @@
 import { ORIGINALS } from "@/lib/originals";
 import { MYTHOLOGY } from "@/lib/mythology";
 import { VIRTUALS } from "@/lib/virtuals";
+import { PHONE_MQ, phoneCut } from "@/components/LazyVideo";
 
 /**
  * Owner: once the page has loaded, fetch every clip and picture in the background so nothing waits when it scrolls in. One clip at
@@ -11,11 +12,11 @@ export async function preloadAll() {
   if (net?.saveData || /2g/.test(net?.effectiveType ?? "")) return;
   // lazy pictures: let the browser fetch them now
   document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((i) => { i.loading = "eager"; });
-  const phone = matchMedia("(max-width: 767px)").matches;
+  const phone = matchMedia(PHONE_MQ).matches;
   const clips = [
     ...MYTHOLOGY.map((m) => (phone && m.videoPhone) || m.video),
     ...ORIGINALS.flatMap((g) => Object.values(g.video ?? {})),
     ...VIRTUALS.map((s) => s.video),
   ].filter((u): u is string => Boolean(u));
-  for (const u of new Set(clips)) await fetch(u, { priority: "low" } as RequestInit).then((r) => r.blob()).catch(() => {});
+  for (const u of new Set(clips.map((c) => (phone ? phoneCut(c) : c)))) await fetch(u, { priority: "low" } as RequestInit).then((r) => r.blob()).catch(() => {});
 }
