@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
  * A muted looping clip that fetches nothing until it nears the screen and pauses when it leaves it. Owner: on phones
  * every clip downloaded at page load and the page crawled; the poster shows until the clip is close.
  */
-export function LazyVideo({ src, ...rest }: React.VideoHTMLAttributes<HTMLVideoElement>) {
+export function LazyVideo({ src, poster, ...rest }: React.VideoHTMLAttributes<HTMLVideoElement>) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
   useEffect(() => {
@@ -18,5 +18,5 @@ export function LazyVideo({ src, ...rest }: React.VideoHTMLAttributes<HTMLVideoE
     io.observe(v);
     return () => io.disconnect();
   }, []);
-  return <video ref={ref} src={near ? src : undefined} muted loop playsInline autoPlay preload="none" {...rest} />;
+  return <video ref={ref} src={near ? src : undefined} poster={near ? poster : undefined} muted loop playsInline autoPlay preload="none" {...rest} />;
 }

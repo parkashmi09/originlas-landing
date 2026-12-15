@@ -46,6 +46,10 @@ export function Originals() {
   const pick = (i: number) => { setAt(i); setHeld(true); revealOnStack("originals-stage"); };
   const flip = (v: View) => { setView(v); setAt(0); setHeld(true); };
   const video = game.video?.[view];
+  // phones on slow links: a 3D still is fetched only once it has held the stage, not all seven at load
+  const shown = `${game.id}-${view}`;
+  const [seen, setSeen] = useState<string[]>([]);
+  if (!seen.includes(shown)) setSeen([...seen, shown]);
   const Screen = GAME_SCREENS[game.id];
 
   return (
@@ -95,7 +99,7 @@ export function Originals() {
                       </div>
                     )}
                   </>
-                ) : (
+                ) : seen.includes(`${g.id}-${v}`) && (
                   <Image src={g.art[v]} alt={on ? `${g.name}, 3D view` : ""} sizes="(min-width: 1024px) 800px, 100vw"
                     className={cn("size-full object-cover", on && "motion-safe:animate-[orbit-3d_8s_ease-in-out_infinite_alternate]")} />
                 )}
