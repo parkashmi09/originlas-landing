@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import Image from "next/image";
 import { useGameModal } from "@/components/GameModal";
 import { MYTHOLOGY } from "@/lib/mythology";
@@ -10,6 +12,9 @@ import { cn } from "@/lib/utils";
  * sit in a row under it (stacked on phones). Each panel drifts slowly (Ken Burns) and plays its Flow clip when one is set.
  */
 export function Mythology() {
+  // phones play the tall 9:16 cut of each clip (owner: separate phone videos)
+  const [phone, setPhone] = useState(false);
+  useEffect(() => { const q = matchMedia("(max-width: 639px)"); const on = () => setPhone(q.matches); on(); q.addEventListener("change", on); return () => q.removeEventListener("change", on); }, []);
   const modal = useGameModal();
   return (
     <section id="mythology" aria-label="Mythology games" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
@@ -23,10 +28,10 @@ export function Mythology() {
           const lead = i === 0;
           return (
             <article key={m.id} data-reveal="" style={{ "--i": i + 2 } as React.CSSProperties}
-              className={cn("group relative isolate overflow-hidden rounded-[28px] bg-deep shadow-e3", lead ? "aspect-[4/5] sm:aspect-video md:col-span-3 md:aspect-[21/9]" : "aspect-video md:aspect-[4/5] lg:aspect-[3/4]")}>
+              className={cn("group relative isolate overflow-hidden rounded-[28px] bg-deep shadow-e3", lead ? "aspect-[4/5] sm:aspect-video md:col-span-3 md:aspect-[21/9]" : "aspect-[4/5] md:aspect-[4/5] lg:aspect-[3/4]")}>
               <Image src={m.art} alt={`${m.name}, ${m.culture}`} sizes={lead ? "(min-width: 1380px) 1320px, 100vw" : "(min-width: 768px) 33vw, 100vw"}
                 className="absolute inset-0 -z-10 size-full object-cover motion-safe:animate-[drift-2d_18s_ease-in-out_infinite_alternate]" />
-              {m.video && <video src={m.video} poster={m.art.src} muted loop playsInline autoPlay preload="metadata" className="absolute inset-0 -z-10 size-full object-cover" />}
+              {m.video && <video key={phone ? "p" : "w"} src={phone && m.videoPhone ? m.videoPhone : m.video} poster={m.art.src} muted loop playsInline autoPlay preload="metadata" className="absolute inset-0 -z-10 size-full object-cover" />}
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(1_8_5/.9))]" />
               <div className={cn("absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4", lead ? "p-6 md:p-10" : "p-5 md:p-6")}>
                 <div className="max-w-[520px]">
