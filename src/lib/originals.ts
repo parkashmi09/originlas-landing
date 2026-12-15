@@ -18,10 +18,10 @@ export type View = "2d" | "3d";
 export type Original = { id: string; name: string; line: string; art: Record<View, StaticImageData>; video?: Partial<Record<View, string>> };
 
 export const ORIGINALS: Original[] = [
-  { id: "plinko", name: "Plinko", line: "A familiar drop-and-discover experience reimagined with cinematic precision.", art: { "2d": plinko2d, "3d": plinko3d } },
-  { id: "mines", name: "Mines", line: "A clean, suspense-driven discovery game built around hidden surprises.", art: { "2d": mines2d, "3d": mines3d } },
-  { id: "dice", name: "Dice", line: "A timeless dice experience with a refined and minimal visual identity.", art: { "2d": dice2d, "3d": dice3d } },
-  { id: "crash", name: "Crash", line: "A fast-moving experience presented through a futuristic sense of speed and momentum.", art: { "2d": crash2d, "3d": crash3d } },
-  { id: "tower", name: "Tower", line: "A vertical journey through increasingly dramatic levels of discovery.", art: { "2d": tower2d, "3d": tower3d } },
-  { id: "hilo", name: "Hi-Lo", line: "A classic higher-or-lower concept with a sophisticated contemporary card aesthetic.", art: { "2d": hilo2d, "3d": hilo3d } },
+  { id: "plinko", name: "Plinko", line: "A familiar drop-and-discover experience reimagined with cinematic precision.", art: { "2d": plinko2d, "3d": plinko3d }, video: { "3d": "/media/oryva-original-plinko-3d-v1.mp4" } },
+  { id: "mines", name: "Mines", line: "A clean, suspense-driven discovery game built around hidden surprises.", art: { "2d": mines2d, "3d": mines3d }, video: { "3d": "/media/oryva-original-mines-3d-v1.mp4" } },
+  { id: "dice", name: "Dice", line: "A timeless dice experience with a refined and minimal visual identity.", art: { "2d": dice2d, "3d": dice3d }, video: { "3d": "/media/oryva-original-dice-3d-v1.mp4" } },
+  { id: "crash", name: "Crash", line: "A fast-moving experience presented through a futuristic sense of speed and momentum.", art: { "2d": crash2d, "3d": crash3d }, video: { "3d": "/media/oryva-original-crash-3d-v1.mp4" } },
+  { id: "tower", name: "Tower", line: "A vertical journey through increasingly dramatic levels of discovery.", art: { "2d": tower2d, "3d": tower3d }, video: { "3d": "/media/oryva-original-tower-3d-v1.mp4" } },
+  { id: "hilo", name: "Hi-Lo", line: "A classic higher-or-lower concept with a sophisticated contemporary card aesthetic.", art: { "2d": hilo2d, "3d": hilo3d }, video: { "3d": "/media/oryva-original-hilo-3d-v1.mp4" } },
 ];

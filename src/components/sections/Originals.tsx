@@ -4,13 +4,14 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ORIGINALS, type View } from "@/lib/originals";
 import { cn } from "@/lib/utils";
+import { GAME_SCREENS } from "./games";
 
-const STEP = 4200; // ms each game holds the stage
+const STEP = { "2d": 7000, "3d": 4200 }; // ms each game holds the stage; 2D long enough to see a round
 
 /**
  * Section 03, the Originals. A big stage shows one game at a time and moves on by itself: all six in 2D, then all six
  * in 3D, then round again (owner). The 2D/3D switch and the game list take over; the tour resumes after a pause.
- * The stage art drifts and turns slightly (2D slides flat, 3D swings in depth) and plays a Flow clip when one is set.
+ * The 2D view plays the game itself (games/, a demo round loop); the 3D art swings slightly in depth or plays its Flow clip.
  */
 export function Originals() {
   const [view, setView] = useState<View>("2d");
@@ -23,7 +24,7 @@ export function Originals() {
     const t = setTimeout(() => {
       if (at < ORIGINALS.length - 1) setAt(at + 1);
       else { setAt(0); setView(view === "2d" ? "3d" : "2d"); }
-    }, STEP);
+    }, STEP[view]);
     return () => clearTimeout(t);
   }, [at, view, held]);
 
@@ -37,6 +38,7 @@ export function Originals() {
   const pick = (i: number) => { setAt(i); setHeld(true); };
   const flip = (v: View) => { setView(v); setHeld(true); };
   const video = game.video?.[view];
+  const Screen = GAME_SCREENS[game.id];
 
   return (
     <section id="originals" aria-label="The Originals collection" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
@@ -67,16 +69,19 @@ export function Originals() {
               <div key={`${g.id}-${v}`} aria-hidden={!on}
                 className={cn("absolute inset-0 transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)]",
                   on ? "opacity-100 [transform:none]" : v === "3d" ? "opacity-0 [transform:rotateY(-14deg)_scale(1.06)]" : "opacity-0 [transform:translateX(4%)]")}>
-                {on && video ? (
+                {v === "2d" ? (
+                  // the game screen, mounted only while it holds the stage; it ends above the caption
+                  on && Screen && <div role="img" aria-label={`${g.name}, 2D game screen, demo`} className="absolute inset-0 [--game-pb:92px] md:[--game-pb:116px]"><Screen /></div>
+                ) : on && video ? (
                   <video key={video} src={video} poster={g.art[v].src} muted loop playsInline autoPlay preload="metadata" className="size-full object-cover" />
                 ) : (
-                  <Image src={g.art[v]} alt={on ? `${g.name}, ${v === "2d" ? "2D" : "3D"} view` : ""} sizes="(min-width: 1024px) 800px, 100vw" priority={i === 0}
-                    className={cn("size-full object-cover", on && (v === "3d" ? "motion-safe:animate-[orbit-3d_8s_ease-in-out_infinite_alternate]" : "motion-safe:animate-[drift-2d_8s_ease-in-out_infinite_alternate]"))} />
+                  <Image src={g.art[v]} alt={on ? `${g.name}, 3D view` : ""} sizes="(min-width: 1024px) 800px, 100vw"
+                    className={cn("size-full object-cover", on && "motion-safe:animate-[orbit-3d_8s_ease-in-out_infinite_alternate]")} />
                 )}
               </div>
             );
           }))}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(1_8_5/.85))]" />
+          {view === "3d" && <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(1_8_5/.85))]" />}
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-7">
             <div>
               <p className="text-[11px] font-semibold tracking-[.24em] text-gold uppercase">{view === "2d" ? "2D" : "3D"} · Original</p>
@@ -86,7 +91,7 @@ export function Originals() {
           </div>
           {/* how long until the stage moves on */}
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-text/10">
-            {!held && <span key={`${at}-${view}`} className="block h-full origin-left bg-gold motion-safe:animate-[fill-x_var(--step)_linear_both]" style={{ "--step": `${STEP}ms` } as React.CSSProperties} />}
+            {!held && <span key={`${at}-${view}`} className="block h-full origin-left bg-gold motion-safe:animate-[fill-x_var(--step)_linear_both]" style={{ "--step": `${STEP[view]}ms` } as React.CSSProperties} />}
           </span>
         </div>
 

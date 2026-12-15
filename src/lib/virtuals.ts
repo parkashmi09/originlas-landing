@@ -1,7 +1,8 @@
 import type { StaticImageData } from "next/image";
 
 // Section 05 (master prompt, section 12). Fixtures are demonstrations: team names are text only, odds never numbers (section 22).
-export type Market = { name: string; picks: string[] };
+/** grid: the phone lays picks out as a 3-column grid of cells instead of rows */
+export type Market = { name: string; picks: string[]; grid?: boolean };
 
 export type Virtual = {
   id: "cricket" | "football" | "horses" | "greyhounds";
@@ -13,6 +14,8 @@ export type Virtual = {
   /** what the placeholder stream draws until the video lands */
   ground: "oval" | "pitch" | "track";
   markets: Market[];
+  /** the fuller market list the phone mockup shows (falls back to markets) */
+  phone?: Market[];
   video?: string;
   poster?: StaticImageData;
 };
@@ -31,6 +34,11 @@ export const VIRTUALS: Virtual[] = [
       { name: "Next Over Runs", picks: ["Under", "Over"] },
     ],
     video: "/media/oryva-virtual-cricket-v1.mp4",
+    phone: [
+      { name: "Match Result", picks: ["India", "Bangladesh"] },
+      { name: "9th Ball of Match", picks: ["1 Run", "2 Runs", "3 Runs", "4 Runs", "6 Runs", "Wide", "Wicket", "Dot Ball"], grid: true },
+      { name: "Innings Even/Odd", picks: ["Even", "Odd"] },
+    ],
   },
   {
     id: "football",
@@ -45,6 +53,11 @@ export const VIRTUALS: Virtual[] = [
       { name: "Next Goal", picks: ["North City", "None", "West United"] },
     ],
     video: "/media/oryva-virtual-football-v1.mp4",
+    phone: [
+      { name: "Match Result", picks: ["North City", "Draw", "West United"] },
+      { name: "Next Goal", picks: ["North City", "No Goal", "West United"] },
+      { name: "Total Goals", picks: ["Over 2.5", "Under 2.5"] },
+    ],
   },
   {
     id: "horses",
