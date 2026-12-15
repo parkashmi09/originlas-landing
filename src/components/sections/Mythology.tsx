@@ -1,12 +1,16 @@
+"use client";
+
 import Image from "next/image";
+import { useGameModal } from "@/components/GameModal";
 import { MYTHOLOGY } from "@/lib/mythology";
 import { cn } from "@/lib/utils";
 
 /**
- * Section 04, Mythology (owner: cinematic view only). Ram vs Ravan leads full width and tall, the other three cultures
+ * Section 04, Mythology (owner: cinematic view only). Tales of Ramayan leads full width and tall, the other three cultures
  * sit in a row under it (stacked on phones). Each panel drifts slowly (Ken Burns) and plays its Flow clip when one is set.
  */
 export function Mythology() {
+  const modal = useGameModal();
   return (
     <section id="mythology" aria-label="Mythology games" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
       <p data-reveal="" className="kicker" style={{ "--i": 0 } as React.CSSProperties}>Mythology Collection</p>
@@ -30,7 +34,7 @@ export function Mythology() {
                   <h3 className={cn("mt-1 font-display leading-none", lead ? "text-[40px] md:text-[64px]" : "text-[32px] md:text-[36px]")}>{m.name}</h3>
                   <p className="mt-3 text-[14px] leading-6 text-text/80">{m.line}</p>
                 </div>
-                <a href="#contact" className="pill pill-line h-11 shrink-0" aria-label={`View ${m.name}`}>View Game</a>
+                <button type="button" onClick={() => modal.open({ title: m.name, kicker: m.culture, line: m.line, image: m.art, video: m.video })} className="pill pill-line h-11 shrink-0" aria-label={`View ${m.name}`}>View Game</button>
               </div>
             </article>
           );

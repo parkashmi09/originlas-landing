@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useGameModal } from "@/components/GameModal";
 import teenpatti from "@assets/jumboflush/jf-play-game-teenpatti-v2.webp";
 import zhandu from "@assets/jumboflush/jf-play-game-zhandu-v2.webp";
 import flipper from "@assets/jumboflush/jf-play-game-flipper-v2.webp";
@@ -17,6 +20,7 @@ const GAMES = [
  * its game's glow. No brand name and no link out (owner).
  */
 export function JumboFlush() {
+  const modal = useGameModal();
   return (
     <section id="teenpatti" aria-label="Teen Patti games" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
       <div className="flex flex-wrap items-end justify-between gap-6">
@@ -33,14 +37,17 @@ export function JumboFlush() {
         {GAMES.map((g, i) => (
           <li key={g.id} data-reveal="" style={{ "--i": i + 2 } as React.CSSProperties}
             className="group flex flex-col overflow-hidden rounded-[24px] bg-deep shadow-[inset_0_0_0_1px_rgb(255_255_255/.08)] transition-transform duration-500 ease-[var(--ease-out)] hover:-translate-y-2">
-            <div className="relative aspect-[3/4]" style={{ background: `radial-gradient(60% 50% at 50% 45%, ${g.glow}, transparent 70%)` }}>
+            <button type="button" onClick={() => modal.open({ title: g.name, kicker: "Teen Patti · 3D multiplayer", line: g.line, image: g.art })}
+              aria-label={`View ${g.name}`} className="flex flex-1 flex-col text-left">
+            <div className="relative aspect-[3/4] w-full" style={{ background: `radial-gradient(60% 50% at 50% 45%, ${g.glow}, transparent 70%)` }}>
               <Image src={g.art} alt={`${g.name} table card`} sizes="(min-width: 1024px) 320px, 50vw"
                 className="absolute inset-0 size-full object-contain mix-blend-screen transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div className="px-4 pb-5 md:px-5">
-              <h3 className="font-display text-[26px] leading-none md:text-[32px]">{g.name}</h3>
-              <p className="mt-2 text-[13px] leading-6 text-text/75">{g.line}</p>
+              <span className="block font-display text-[26px] leading-none md:text-[32px]">{g.name}</span>
+              <span className="mt-2 block text-[13px] leading-6 text-text/75">{g.line}</span>
             </div>
+            </button>
           </li>
         ))}
       </ul>

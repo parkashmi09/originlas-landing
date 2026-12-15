@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ORIGINALS, type View } from "@/lib/originals";
 import { cn } from "@/lib/utils";
 import { GAME_SCREENS } from "./games";
+import { useGameModal } from "@/components/GameModal";
 
 const STEP = { "2d": 7000, "3d": 4200 }; // ms each game holds the stage; 2D long enough to see a round
 
@@ -18,6 +19,7 @@ export function Originals() {
   const [at, setAt] = useState(0);
   const [held, setHeld] = useState(false);
   const game = ORIGINALS[at];
+  const modal = useGameModal();
 
   useEffect(() => {
     if (held || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -87,7 +89,7 @@ export function Originals() {
               <p className="text-[11px] font-semibold tracking-[.24em] text-gold uppercase">{view === "2d" ? "2D" : "3D"} · Original</p>
               <p className="mt-1 font-display text-[34px] leading-none md:text-[48px]">{game.name}</p>
             </div>
-            <a href="#contact" className="pill pill-cream h-11 shrink-0">View Game</a>
+            <button type="button" onClick={() => { setHeld(true); modal.open({ title: game.name, kicker: `${view === "2d" ? "2D" : "3D"} · Original`, line: game.line, image: game.art[view], video }); }} className="pill pill-cream h-11 shrink-0">View Game</button>
           </div>
           {/* how long until the stage moves on */}
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-text/10">
