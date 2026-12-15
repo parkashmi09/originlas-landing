@@ -98,3 +98,25 @@ button { cursor: pointer; }
 @keyframes win-burst { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; } 100% { opacity: .5; transform: scale(1.6); } }
 
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* The opening loader (components/Splash.tsx) */
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--canvas); transition: opacity .7s cubic-bezier(.16,1,.3,1), visibility .7s;
+  animation: splash-failsafe .6s 7s forwards; /* if the script never runs, the page still opens */ }
+@keyframes splash-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.splash[data-gone] { opacity: 0; visibility: hidden; pointer-events: none; }
+.splash-glow { position: absolute; inset: 0; background: radial-gradient(40% 32% at 50% 46%, rgb(20 90 60 / .45), transparent 70%), radial-gradient(22% 18% at 50% 42%, rgb(217 194 126 / .12), transparent 70%); animation: splash-breathe 3.2s ease-in-out infinite alternate; }
+.splash-core { position: relative; display: grid; justify-items: center; transition: transform .7s cubic-bezier(.16,1,.3,1); }
+.splash[data-gone] .splash-core { transform: scale(1.08) translateY(-8px); }
+.splash-ring { width: 132px; height: 132px; filter: drop-shadow(0 0 18px rgb(217 194 126 / .35)); }
+.splash-ring circle { transition: stroke-dashoffset .2s linear; }
+.splash-orbit { transform-origin: 60px 60px; animation: splash-spin 2.4s linear infinite; }
+.splash-name { margin-top: 26px; font-family: var(--font-display); font-size: 34px; font-weight: 600; letter-spacing: .5em; padding-left: .5em; line-height: 1; }
+.splash-name span { display: inline-block; background: var(--grad-gold); background-clip: text; color: transparent; opacity: 0; transform: translateY(14px); animation: splash-rise .8s cubic-bezier(.16,1,.3,1) forwards; }
+.splash-tag { margin-top: 12px; font-size: 10px; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); opacity: 0; animation: splash-rise .8s .7s cubic-bezier(.16,1,.3,1) forwards; }
+.splash-bar { margin-top: 34px; width: 168px; height: 2px; border-radius: 2px; background: rgb(217 194 126 / .15); overflow: hidden; }
+.splash-bar span { display: block; height: 100%; background: var(--grad-gold); transform-origin: left; box-shadow: 0 0 10px rgb(243 230 176 / .6); }
+.splash-pct { margin-top: 10px; font-size: 11px; letter-spacing: .3em; color: var(--muted, #9aa59f); font-variant-numeric: tabular-nums; }
+@keyframes splash-rise { to { opacity: 1; transform: none; } }
+@keyframes splash-spin { to { transform: rotate(360deg); } }
+@keyframes splash-breathe { to { opacity: .6; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .splash-orbit, .splash-glow { animation: none; } .splash-name span, .splash-tag { animation-duration: .01s; } }

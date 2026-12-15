@@ -32,7 +32,8 @@ export function BackgroundFX() {
   const silk = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // the parallax repaints the blurred silk each scroll frame: desktop only, phones keep it still
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 1023px)").matches) return;
     let frame = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);

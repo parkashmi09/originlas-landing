@@ -1,7 +1,8 @@
 /* BackgroundFX (components/BackgroundFX): silk drift, glint twinkle, ring spin. Transform/opacity only. */
 .bgfx-glint, .bgfx-ribbon, .bgfx-spin { transform-box: fill-box; transform-origin: center; }
 .bgfx-glint { opacity: .5; }
-@media (prefers-reduced-motion: no-preference) {
+/* desktop only: on phones every frame of this re-blurs a full-screen SVG and the page lags (owner) */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
   .bgfx-ribbon { animation: bgfx-drift var(--dur, 44s) ease-in-out infinite alternate; animation-delay: var(--delay, 0s); }
   .bgfx-glint { animation: bgfx-twinkle var(--dur, 5s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
   .bgfx-spin { animation: bgfx-spin 90s linear infinite; }
