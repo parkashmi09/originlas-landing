@@ -26,5 +26,5 @@ export const ORIGINALS: Original[] = [
   { id: "dice", name: "Dice", line: "A timeless dice experience with a refined and minimal visual identity.", art: { "2d": dice2d, "3d": dice3d }, video: { "3d": "/media/oryva-original-dice-3d-v1.mp4" } },
   { id: "plinko", name: "Plinko", line: "A familiar drop-and-discover experience reimagined with cinematic precision.", art: { "2d": plinko2d, "3d": plinko3d }, video: { "3d": "/media/oryva-original-plinko-3d-v1.mp4" } },
   // Teen Patti is 3D only (owner): it joins the 3D tour, never the 2D one
-  { id: "teenpatti", name: "Teen Patti", line: "Our 3D multiplayer Teen Patti table: eight seats, a live dealer and the classic three-card game.", art: { "2d": teenpatti3d, "3d": teenpatti3d }, video: { "3d": "/media/oryva-original-teenpatti-3d-v1.mp4" }, only: "3d" },
+  { id: "teenpatti", name: "Teen Patti", line: "Our 3D multiplayer Teen Patti table with a live dealer and the classic three-card game.", art: { "2d": teenpatti3d, "3d": teenpatti3d }, video: { "3d": "/media/oryva-original-teenpatti-3d-v1.mp4" }, only: "3d" },
 ];

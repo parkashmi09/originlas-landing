@@ -47,7 +47,7 @@ export function JumboFlush() {
         <div>
           <p data-reveal="" className="kicker" style={{ "--i": 0 } as React.CSSProperties}>Teen Patti Collection</p>
           <h2 data-reveal="" style={{ "--i": 1 } as React.CSSProperties} className="t-silver mt-4 font-display text-[40px] leading-[1] md:text-[64px]">
-            Our Teen Patti Tables. <span className="t-gold block italic">3D, multiplayer, up to eight seats.</span>
+            Our Teen Patti Tables. <span className="t-gold block italic">3D and multiplayer.</span>
           </h2>
         </div>
         <a href="#contact" className="pill pill-cream">Book a Demo</a>
@@ -95,7 +95,7 @@ export function JumboFlush() {
                         on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
                         <span className="overflow-hidden">
                           <span className="block max-w-[44ch] pt-3 pl-2 text-[14px] leading-6 text-muted">{x.line}</span>
-                          <span className="flex gap-4 pt-3 pl-2 text-[11px] tracking-[.18em] text-gold uppercase"><span>3D</span><span aria-hidden="true">·</span><span>8 seats</span></span>
+                          <span className="flex gap-4 pt-3 pl-2 text-[11px] tracking-[.18em] text-gold uppercase"><span>3D</span><span aria-hidden="true">·</span><span>Multiplayer</span></span>
                         </span>
                       </span>
                     </span>
