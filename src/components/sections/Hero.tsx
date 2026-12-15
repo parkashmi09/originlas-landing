@@ -40,7 +40,7 @@ export function Hero() {
         <a href="#originals" className="pill pill-cream">Explore Our Games</a>
         <a href="#contact" className="pill pill-line">Book a Demo</a>
       </div>
-      <HeroBenefits />
+      <HeroBenefits v={4} />
     </>
   );
 
