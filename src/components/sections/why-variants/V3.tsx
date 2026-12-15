@@ -4,7 +4,7 @@ import { Mark } from "../WhyOriginals";
 // Comparison: each benefit as a row, our originals (gold check) against a typical third-party library (muted dash).
 export function WhyV3() {
   return (
-    <section aria-label="Why original games, comparison" className="relative isolate overflow-hidden px-5 py-20 md:px-10">
+    <section aria-label="Why original games, comparison" className="relative isolate overflow-hidden px-3 py-20 sm:px-5 md:px-10">
       <div className="mx-auto max-w-[720px] text-center">
         <p className="kicker">{ADVANTAGE.eyebrow}</p>
         <h2 className="t-silver mt-4 font-display text-[40px] leading-[1.02] sm:text-[56px]">{ADVANTAGE.title} <span className="t-gold block italic">{ADVANTAGE.titleGold}</span></h2>
@@ -16,14 +16,14 @@ export function WhyV3() {
           <thead>
             <tr className="border-b border-line-gold">
               <th scope="col" className="p-4 text-[11px] font-medium tracking-[.24em] text-muted uppercase sm:p-6"><span className="sr-only">Benefit</span></th>
-              <th scope="col" className="w-[84px] bg-surface/60 p-4 text-center text-[11px] font-semibold tracking-[.2em] text-gold uppercase sm:w-[160px] sm:p-6">Original</th>
-              <th scope="col" className="w-[84px] p-4 text-center text-[11px] font-medium tracking-[.2em] text-muted uppercase sm:w-[160px] sm:p-6">Third-party</th>
+              <th scope="col" className="w-[68px] bg-surface/60 px-1 py-4 text-center text-[11px] font-semibold tracking-[.06em] sm:tracking-[.2em] text-gold uppercase sm:w-[160px] sm:p-6">Original</th>
+              <th scope="col" className="w-[68px] px-1 py-4 text-center text-[11px] font-medium leading-4 tracking-[.06em] sm:tracking-[.2em] text-muted uppercase sm:w-[160px] sm:p-6">Third-party</th>
             </tr>
           </thead>
           <tbody>
             {ADVANTAGES.map((a) => (
               <tr key={a.mark} className="border-b border-line last:border-b-0">
-                <th scope="row" className="p-4 align-top font-normal sm:p-6">
+                <th scope="row" className="p-3 align-top font-normal sm:p-6">
                   <div className="flex gap-4">
                     <Mark k={a.mark} className="mt-1 hidden size-6 shrink-0 text-gold sm:block" />
                     <div>

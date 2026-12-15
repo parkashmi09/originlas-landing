@@ -19,7 +19,7 @@ export function WhyV1() {
             <span className="grid size-12 place-items-center rounded-2xl bg-deep ring-1 ring-line-gold"><Mark k={a.mark} className="size-6 text-gold" /></span>
             <div className="mt-8">
               <p className="text-[11px] font-medium tracking-[.24em] text-gold uppercase">{a.label}</p>
-              <h3 className={cn("mt-2 font-display leading-none text-text", i === 0 ? "t-gold text-[52px] sm:text-[72px]" : "text-[30px]")}>{a.title}</h3>
+              <h3 className={cn("mt-2 font-display leading-none", i === 0 ? "t-gold text-[52px] sm:text-[72px]" : "text-[30px] text-text")}>{a.title}</h3>
               <p className={cn("mt-3 text-muted", i === 0 ? "max-w-[420px] text-[15px] leading-7" : "text-[14px] leading-6")}>{a.line}</p>
             </div>
           </li>
