@@ -1,0 +1,116 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { ORIGINALS, type View } from "@/lib/originals";
+import { cn } from "@/lib/utils";
+
+const STEP = 4200; // ms each game holds the stage
+
+/**
+ * Section 03, the Originals. A big stage shows one game at a time and moves on by itself: all six in 2D, then all six
+ * in 3D, then round again (owner). The 2D/3D switch and the game list take over; the tour resumes after a pause.
+ * The stage art drifts and turns slightly (2D slides flat, 3D swings in depth) and plays a Flow clip when one is set.
+ */
+export function Originals() {
+  const [view, setView] = useState<View>("2d");
+  const [at, setAt] = useState(0);
+  const [held, setHeld] = useState(false);
+  const game = ORIGINALS[at];
+
+  useEffect(() => {
+    if (held || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => {
+      if (at < ORIGINALS.length - 1) setAt(at + 1);
+      else { setAt(0); setView(view === "2d" ? "3d" : "2d"); }
+    }, STEP);
+    return () => clearTimeout(t);
+  }, [at, view, held]);
+
+  // a click holds the tour for a while, then it carries on from there
+  useEffect(() => {
+    if (!held) return;
+    const t = setTimeout(() => setHeld(false), 12000);
+    return () => clearTimeout(t);
+  }, [held, at, view]);
+
+  const pick = (i: number) => { setAt(i); setHeld(true); };
+  const flip = (v: View) => { setView(v); setHeld(true); };
+  const video = game.video?.[view];
+
+  return (
+    <section id="originals" aria-label="The Originals collection" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="kicker">The Originals Collection</p>
+          <h2 className="t-silver mt-4 font-display text-[40px] leading-[1] md:text-[64px]">Simple to Play.<span className="t-gold block italic">Impossible to Overlook.</span></h2>
+          <p className="mt-5 max-w-[520px] text-[15px] leading-7 text-text/80">A collection of distinctive 2D and 3D games that combine intuitive mechanics, memorable visuals and carefully crafted experiences.</p>
+        </div>
+        {/* the 2D / 3D switch */}
+        <div role="radiogroup" aria-label="Look" className="relative grid grid-cols-2 rounded-full p-1 shadow-[inset_0_0_0_1px_rgb(217_194_126/.35)]">
+          <span aria-hidden="true" className={cn("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full [background:var(--grad-pill)] transition-transform duration-500 ease-[var(--ease-out)]", view === "3d" && "translate-x-full")} />
+          {(["2d", "3d"] as const).map((v) => (
+            <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => flip(v)}
+              className={cn("relative h-11 min-w-[92px] rounded-full px-5 text-[12px] font-semibold tracking-[.16em] uppercase transition-colors duration-300", view === v ? "text-ink" : "text-text/75 hover:text-text")}>
+              {v === "2d" ? "2D view" : "3D view"}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1.55fr_1fr] lg:gap-10">
+        {/* the stage */}
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-deep shadow-e3 [perspective:1200px]">
+          {ORIGINALS.map((g, i) => (["2d", "3d"] as const).map((v) => {
+            const on = i === at && v === view;
+            return (
+              <div key={`${g.id}-${v}`} aria-hidden={!on}
+                className={cn("absolute inset-0 transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)]",
+                  on ? "opacity-100 [transform:none]" : v === "3d" ? "opacity-0 [transform:rotateY(-14deg)_scale(1.06)]" : "opacity-0 [transform:translateX(4%)]")}>
+                {on && video ? (
+                  <video key={video} src={video} poster={g.art[v].src} muted loop playsInline autoPlay preload="metadata" className="size-full object-cover" />
+                ) : (
+                  <Image src={g.art[v]} alt={on ? `${g.name}, ${v === "2d" ? "2D" : "3D"} view` : ""} sizes="(min-width: 1024px) 800px, 100vw" priority={i === 0}
+                    className={cn("size-full object-cover", on && (v === "3d" ? "motion-safe:animate-[orbit-3d_8s_ease-in-out_infinite_alternate]" : "motion-safe:animate-[drift-2d_8s_ease-in-out_infinite_alternate]"))} />
+                )}
+              </div>
+            );
+          }))}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(1_8_5/.85))]" />
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-7">
+            <div>
+              <p className="text-[11px] font-semibold tracking-[.24em] text-gold uppercase">{view === "2d" ? "2D" : "3D"} · Original</p>
+              <p className="mt-1 font-display text-[34px] leading-none md:text-[48px]">{game.name}</p>
+            </div>
+            <a href="#contact" className="pill pill-cream h-11 shrink-0">View Game</a>
+          </div>
+          {/* how long until the stage moves on */}
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-text/10">
+            {!held && <span key={`${at}-${view}`} className="block h-full origin-left bg-gold motion-safe:animate-[fill-x_var(--step)_linear_both]" style={{ "--step": `${STEP}ms` } as React.CSSProperties} />}
+          </span>
+        </div>
+
+        {/* the list */}
+        <div>
+          <p className="max-w-[420px] text-[15px] leading-7 text-text/80">{game.line}</p>
+          <ol className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-2">
+            {ORIGINALS.map((g, i) => (
+              <li key={g.id}>
+                <button type="button" onClick={() => pick(i)} aria-pressed={i === at}
+                  className={cn("group relative block w-full overflow-hidden rounded-2xl text-left transition-shadow duration-300",
+                    i === at ? "shadow-[inset_0_0_0_1.5px_var(--gold),0_14px_30px_-16px_rgb(217_194_126/.6)]" : "shadow-[inset_0_0_0_1px_rgb(255_255_255/.08)]")}>
+                  <Image src={g.art[view]} alt="" sizes="(min-width: 1024px) 220px, 45vw" className={cn("aspect-[4/3] w-full object-cover transition-[transform,opacity] duration-700 group-hover:scale-105", i !== at && "opacity-70")} />
+                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[linear-gradient(transparent,rgb(1_8_5/.9))] px-3 pt-6 pb-2.5">
+                    <span className="text-[13px] font-semibold">{g.name}</span>
+                    <span className="text-[11px] tracking-[.14em] text-gold">{view === "2d" ? "2D" : "3D"}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <a href="#contact" className="pill pill-line mt-8 hidden lg:inline-flex">Explore the Originals</a>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,5 @@
+/* Why Original Games (components/sections/WhyOriginals): the RTP arc sweeps in, gold rules extend, a glint travels them. */
+@keyframes dial-sweep { from { stroke-dashoffset: 100; } }
+@keyframes dial-tip { from { opacity: 0; } }
+@keyframes rule-grow { from { transform: scaleX(0); } }
+@keyframes rule-glint { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }

@@ -1,0 +1,16 @@
+/* Section 05 (VirtualSports): the placeholder broadcast. Everything here stops under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .vs-sweep { animation: vs-sweep 6s ease-in-out infinite alternate; }
+  .vs-run { animation: vs-run 4s linear infinite; }
+  .vs-dot { animation: vs-dot 1.4s ease-in-out infinite; }
+  .vs-flash { animation: vs-flash 1.6s var(--ease-out); }
+  .vs-fade { animation: vs-fade .5s var(--ease-out); }
+}
+@keyframes vs-sweep { from { transform: translateX(-30%); } to { transform: translateX(30%); } }
+@keyframes vs-run { from { left: -6%; } to { left: 100%; } }
+@keyframes vs-dot { 50% { opacity: .35; } }
+@keyframes vs-flash { 0% { box-shadow: inset 0 0 0 1px var(--gold); background-color: rgb(217 194 126 / .14); } }
+@keyframes vs-fade { from { opacity: 0; } }
+@keyframes vs-grow { from { transform: scaleX(0); } }
+
+.vs-scan { background: repeating-linear-gradient(0deg, rgb(255 255 255 / .03) 0 1px, transparent 1px 3px); }

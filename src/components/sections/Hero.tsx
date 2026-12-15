@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import heroWeb from "@assets/hero/oryva-hero-portal-web-v1.webp";
 import heroPhone from "@assets/hero/oryva-hero-portal-phone-v1.webp";
+import { HeroBenefits } from "@/components/sections/HeroBenefits";
 import { HeroRings } from "@/components/sections/HeroRings";
 import { site } from "@/lib/site";
 
@@ -34,10 +35,13 @@ export function Hero() {
 
   const line = "Discover original games, extraordinary worlds and immersive virtual sports, built for forward-thinking operators.";
   const buttons = (
-    <div className="flex flex-wrap gap-3">
-      <a href="#originals" className="pill pill-cream">Explore Our Games</a>
-      <a href="#contact" className="pill pill-line">Book a Demo</a>
-    </div>
+    <>
+      <div className="flex flex-wrap gap-3">
+        <a href="#originals" className="pill pill-cream">Explore Our Games</a>
+        <a href="#contact" className="pill pill-line">Book a Demo</a>
+      </div>
+      <HeroBenefits />
+    </>
   );
 
   return (
