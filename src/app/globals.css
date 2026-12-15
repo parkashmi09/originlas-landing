@@ -53,7 +53,10 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--silk) fixed, var(--canvas); color: var(--text); scroll-padding-top: calc(var(--header-h) + 16px); }
+html { background: var(--canvas); color: var(--text); scroll-padding-top: calc(var(--header-h) + 16px); }
+/* The silk sits on its own fixed layer: `background-attachment: fixed` made Android repaint the whole screen every scroll
+   frame (measured on a Vivo V2153: 15 fps scrolling, 49 fps with this layer). */
+html::before { content: ""; position: fixed; inset: 0; z-index: -20; background: var(--silk), var(--canvas); transform: translateZ(0); pointer-events: none; }
 html, body { overflow-x: clip; }
 html.lenis { scroll-behavior: auto; }
 body { font-family: var(--font-sans); font-size: 14px; line-height: 22px; -webkit-font-smoothing: antialiased; }
