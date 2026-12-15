@@ -1,7 +1,7 @@
 import { Header } from "@/components/shell/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Originals } from "@/components/sections/Originals";
-import { WhyOriginals } from "@/components/sections/WhyOriginals";
+import { WhyV1 } from "@/components/sections/why-variants/V1";
 import { VirtualSports } from "@/components/sections/VirtualSports";
 import { Mythology } from "@/components/sections/Mythology";
 import { JumboFlush } from "@/components/sections/JumboFlush";
@@ -20,7 +20,8 @@ export default function Home() {
       <GameModalProvider>
       <main>
         <Hero />
-        <WhyOriginals />
+        {/* Why Us: Variation 1 (bento) from /preview/why */}
+        <div id="advantage" className="mx-auto max-w-[1380px] scroll-mt-[calc(var(--header-h)+16px)] py-8 md:px-3"><WhyV1 /></div>
         <Originals />
         <Mythology />
         <VirtualSports />
