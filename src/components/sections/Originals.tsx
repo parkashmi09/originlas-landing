@@ -18,17 +18,19 @@ export function Originals() {
   const [view, setView] = useState<View>("2d");
   const [at, setAt] = useState(0);
   const [held, setHeld] = useState(false);
-  const game = ORIGINALS[at];
+  // games marked `only` sit in one look's tour (Teen Patti is 3D only)
+  const list = ORIGINALS.filter((g) => !g.only || g.only === view);
+  const game = list[Math.min(at, list.length - 1)];
   const modal = useGameModal();
 
   useEffect(() => {
     if (held || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => {
-      if (at < ORIGINALS.length - 1) setAt(at + 1);
+      if (at < list.length - 1) setAt(at + 1);
       else { setAt(0); setView(view === "2d" ? "3d" : "2d"); }
     }, STEP[view]);
     return () => clearTimeout(t);
-  }, [at, view, held]);
+  }, [at, view, held, list.length]);
 
   // a click holds the tour for a while, then it carries on from there
   useEffect(() => {
@@ -38,7 +40,7 @@ export function Originals() {
   }, [held, at, view]);
 
   const pick = (i: number) => { setAt(i); setHeld(true); };
-  const flip = (v: View) => { setView(v); setHeld(true); };
+  const flip = (v: View) => { setView(v); setAt(0); setHeld(true); };
   const video = game.video?.[view];
   const Screen = GAME_SCREENS[game.id];
 
@@ -56,7 +58,7 @@ export function Originals() {
           {(["2d", "3d"] as const).map((v) => (
             <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => flip(v)}
               className={cn("relative h-11 min-w-[92px] rounded-full px-5 text-[12px] font-semibold tracking-[.16em] uppercase transition-colors duration-300", view === v ? "text-ink" : "text-text/75 hover:text-text")}>
-              {v === "2d" ? "2D view" : "3D view"}
+              {v === "2d" ? "2D Games" : "3D Games"}
             </button>
           ))}
         </div>
@@ -65,8 +67,8 @@ export function Originals() {
       <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1.55fr_1fr] lg:gap-10">
         {/* the stage */}
         <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-deep shadow-e3 [perspective:1200px]">
-          {ORIGINALS.map((g, i) => (["2d", "3d"] as const).map((v) => {
-            const on = i === at && v === view;
+          {ORIGINALS.map((g) => (["2d", "3d"] as const).filter((v) => !g.only || g.only === v).map((v) => {
+            const on = g.id === game.id && v === view;
             return (
               <div key={`${g.id}-${v}`} aria-hidden={!on}
                 className={cn("absolute inset-0 transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)]",
@@ -101,7 +103,7 @@ export function Originals() {
         <div>
           <p className="max-w-[420px] text-[15px] leading-7 text-text/80">{game.line}</p>
           <ol className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-2">
-            {ORIGINALS.map((g, i) => (
+            {list.map((g, i) => (
               <li key={g.id}>
                 <button type="button" onClick={() => pick(i)} aria-pressed={i === at}
                   className={cn("group relative block w-full overflow-hidden rounded-2xl text-left transition-shadow duration-300",
