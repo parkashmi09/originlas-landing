@@ -136,7 +136,7 @@ function Block({ market, flash, paused }: { market: Market; flash: Flash; paused
     const on = flash?.cell === `${market.name}/${p}`;
     return (
       <span key={on ? `${p}-${flash.n}` : p} className={cn("tnum flex h-10 items-center justify-center gap-1 rounded-lg bg-emerald/20 text-[13px] font-semibold text-gold-hi ring-1 ring-accent/25 backdrop-blur-sm", market.grid ? "w-full" : "w-[72px] shrink-0", on && !paused && "vs-flash")}>
-        {paused ? <span className="text-[11px] tracking-[.06em] text-[#f0645a] uppercase">Suspended</span> : <>
+        {paused ? <span className="text-[11px] font-semibold text-[#f0645a]">Susp.</span> : <>
           {on && <span aria-hidden="true" className={flash.up ? "text-gold" : "text-muted"}>{flash.up ? "▲" : "▼"}</span>}XX
         </>}
       </span>

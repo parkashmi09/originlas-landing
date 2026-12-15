@@ -27,7 +27,7 @@ export function VirtualSports() {
   const pick = (i: number) => { setHeld(true); setAt((i + VIRTUALS.length) % VIRTUALS.length); };
 
   return (
-    <section id="virtual" aria-label="Virtual sports" className="relative mx-auto grid max-w-[1380px] items-start gap-10 px-5 py-24 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-14 lg:py-32">
+    <section id="virtual" aria-label="Virtual sports" className="relative mx-auto grid max-w-[1380px] grid-cols-[minmax(0,1fr)] items-start gap-10 px-5 py-24 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-14 lg:py-32">
       <div className="max-w-[640px] lg:sticky lg:top-[calc(var(--header-h)+32px)]">
         <p data-reveal="" className="kicker" style={{ "--i": 0 } as React.CSSProperties}>The virtual sports collection</p>
         <h2 data-reveal="" style={{ "--i": 1 } as React.CSSProperties} className="t-silver mt-4 font-display text-[40px] leading-[1] sm:text-[52px] lg:text-[64px]">
