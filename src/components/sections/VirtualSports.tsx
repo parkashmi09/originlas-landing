@@ -34,7 +34,7 @@ export function VirtualSports() {
       const el = document.getElementById("vs-panel");
       if (!el) return;
       const top = el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 64) - 12;
-      const lenis = (window as Window & { lenis?: { scrollTo: (y: number) => void } }).lenis;
+      const lenis = (window as unknown as { origoLenis?: { scrollTo: (y: number) => void } | null }).origoLenis;
       if (lenis) lenis.scrollTo(top);
       else scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
