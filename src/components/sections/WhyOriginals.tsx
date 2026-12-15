@@ -13,7 +13,8 @@ export function WhyOriginals() {
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_18%_45%,rgb(8_127_91/.14),transparent_70%),radial-gradient(40%_35%_at_85%_10%,rgb(217_194_126/.05),transparent_70%)]" />
 
       <div className="mx-auto grid max-w-[1380px] gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-        <div>
+        {/* the heading stays in view while the six points scroll past (owner removed the RTP dial) */}
+        <div className="lg:sticky lg:top-[calc(var(--header-h)+56px)] lg:self-start">
           <p data-reveal="" className="kicker" style={{ "--i": 0 } as React.CSSProperties}>{ADVANTAGE.eyebrow}</p>
           <h2 data-reveal="" style={{ "--i": 1 } as React.CSSProperties} className="t-silver mt-4 font-display text-[40px] leading-[1.02] sm:text-[52px] lg:text-[64px]">
             {ADVANTAGE.title} <span className="t-gold block italic">{ADVANTAGE.titleGold}</span>
@@ -21,7 +22,7 @@ export function WhyOriginals() {
           <p data-reveal="" style={{ "--i": 2 } as React.CSSProperties} className="mt-6 max-w-[440px] text-[15px] leading-7 text-text/80">{ADVANTAGE.line}</p>
         </div>
 
-        <ol className="self-center border-b border-line-gold">
+        <ol className="border-b border-line-gold">
           {ADVANTAGES.map((a, i) => (
             <li key={a.mark} data-reveal="" style={{ "--i": i } as React.CSSProperties} className="group relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 py-7 sm:grid-cols-[56px_auto_minmax(0,1fr)] sm:gap-x-6 md:py-8">
               {/* the gold rule: extends on reveal, then a glint runs along it */}
