@@ -56,7 +56,7 @@ export function VirtualSports() {
           <SportPicker v={5} noSwitch at={at} pick={pick} view={view} setView={setView} />
 
           {/* the Mobile / Web switch */}
-          <div role="radiogroup" aria-label="View" className="relative mt-6 inline-grid grid-cols-2 rounded-full p-1 shadow-[inset_0_0_0_1px_rgb(217_194_126/.35)]">
+          <div role="radiogroup" aria-label="View" className="relative mx-auto mt-6 grid w-fit grid-cols-2 rounded-full lg:mx-0 p-1 shadow-[inset_0_0_0_1px_rgb(217_194_126/.35)]">
             <span aria-hidden="true" className={cn("absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full [background:var(--grad-pill)] transition-transform duration-500 ease-[var(--ease-out)]", view === "web" && "translate-x-full")} />
             {(["mobile", "web"] as const).map((v) => (
               <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)}
