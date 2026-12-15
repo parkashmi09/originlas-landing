@@ -105,7 +105,7 @@ export default function Preview() {
         </div>
       </Block>
 
-      <Block n="02" title="Palette and type" note="Taken from Jumbo Flush V2. Cormorant Garamond for statements, Montserrat for everything else; odds use tabular numbers.">
+      <Block n="02" title="Palette and type" note="Our house palette. Cormorant Garamond for statements, Montserrat for everything else; odds use tabular numbers.">
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
           {PALETTE.map(([n, hex]) => (
             <div key={n}><div className="h-20 rounded-2xl shadow-[inset_0_0_0_1px_rgb(255_255_255/.08)]" style={{ background: hex }} /><p className="mt-2 text-[12px]">{n}</p><p className="tnum text-[11px] text-muted">{hex}</p></div>

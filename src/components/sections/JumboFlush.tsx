@@ -4,7 +4,7 @@ import zhandu from "@assets/jumboflush/jf-play-game-zhandu-v2.webp";
 import flipper from "@assets/jumboflush/jf-play-game-flipper-v2.webp";
 import variation from "@assets/jumboflush/jf-play-game-variation-v2.webp";
 
-// each game's card glows in its own colour on the Jumbo Flush site; the soft radial behind the art repeats it
+// each game's card glows in its own colour; the soft radial behind the art repeats it
 const GAMES = [
   { id: "teenpatti", name: "Teen Patti", line: "The classic Indian three-card game, played the way millions know it.", art: teenpatti, glow: "rgb(16 185 129 / .38)" },
   { id: "zhandu", name: "Zhandu", line: "Three hidden jokers that change every round.", art: zhandu, glow: "rgb(234 88 52 / .38)" },
@@ -13,20 +13,20 @@ const GAMES = [
 ];
 
 /**
- * Section 06, Jumbo Flush: the studio's own Teen Patti brand. Four 3D multiplayer tables as tall cards (2x2 on phones),
- * each over its game's glow, and a link out to the Jumbo Flush site.
+ * Section 06, Teen Patti: the studio's four 3D multiplayer Teen Patti tables as tall cards (2x2 on phones), each over
+ * its game's glow. No brand name and no link out (owner).
  */
 export function JumboFlush() {
   return (
-    <section id="teenpatti" aria-label="Jumbo Flush Teen Patti games" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
+    <section id="teenpatti" aria-label="Teen Patti games" className="relative mx-auto max-w-[1380px] px-5 py-24 md:px-8 md:py-32">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p data-reveal="" className="kicker" style={{ "--i": 0 } as React.CSSProperties}>Jumbo Flush · Teen Patti</p>
+          <p data-reveal="" className="kicker" style={{ "--i": 0 } as React.CSSProperties}>Teen Patti Collection</p>
           <h2 data-reveal="" style={{ "--i": 1 } as React.CSSProperties} className="t-silver mt-4 font-display text-[40px] leading-[1] md:text-[64px]">
             Our Teen Patti Tables. <span className="t-gold block italic">3D, multiplayer, up to eight seats.</span>
           </h2>
         </div>
-        <a href="https://jumbo-flush-v2.vercel.app" target="_blank" rel="noopener" className="pill pill-cream">See Jumbo Flush</a>
+        <a href="#contact" className="pill pill-cream">Book a Demo</a>
       </div>
 
       <ul className="mt-12 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
