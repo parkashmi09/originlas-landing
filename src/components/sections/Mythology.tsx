@@ -35,11 +35,13 @@ export function Mythology() {
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(1_8_5/.9))]" />
               <div className={cn("absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4", lead ? "p-6 md:p-10" : "p-5 md:p-6")}>
                 <div className="max-w-[520px]">
-                  <p className="text-[11px] font-semibold tracking-[.24em] text-gold uppercase">{m.culture}</p>
+                  <p className="hidden text-[11px] font-semibold tracking-[.24em] text-gold uppercase sm:block">{m.culture}</p>
                   <h3 className={cn("mt-1 font-display leading-none", lead ? "text-[40px] md:text-[64px]" : "text-[32px] md:text-[36px]")}>{m.name}</h3>
-                  <p className="mt-3 text-[14px] leading-6 text-text/80">{m.line}</p>
+                  <p className="mt-3 hidden text-[14px] leading-6 text-text/80 sm:block">{m.line}</p>
                 </div>
-                <button type="button" onClick={() => modal.open({ title: m.name, kicker: m.culture, line: m.line, image: m.art, video: m.video })} className="pill pill-line h-11 shrink-0" aria-label={`View ${m.name}`}>View Game</button>
+                <button type="button" onClick={() => modal.open({ title: m.name, kicker: m.culture, line: m.line, image: m.art, video: m.video })} className="pill pill-line hidden h-11 shrink-0 sm:inline-flex" aria-label={`View ${m.name}`}>View Game</button>
+                {/* phones show only the name over the clip (owner); the whole panel opens the game */}
+                <button type="button" onClick={() => modal.open({ title: m.name, kicker: m.culture, line: m.line, image: m.art, video: m.video })} className="absolute inset-0 sm:hidden" aria-label={`View ${m.name}`} />
               </div>
             </article>
           );
