@@ -1,3 +1,5 @@
+"use client";
+import { useEffect, useState } from "react";
 import { Icon3D } from "./Icon3D";
 import { Mark as Monogram } from "@/components/brand/Logo";
 import { ADVANTAGE, ADVANTAGES } from "@/lib/advantage";
@@ -11,6 +13,15 @@ const POS = ADVANTAGES.map((_, i) => {
 });
 
 export function WhyV5() {
+  // owner: the six turn anticlockwise round the hub, one slot at a time, all together; paused on hover
+  const [step, setStep] = useState(0);
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (hold || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setStep((n) => n + 1), 3200);
+    return () => clearInterval(id);
+  }, [hold]);
+  const ease = "transform 1.1s cubic-bezier(.65,0,.35,1)";
   return (
     <section aria-label="Why original games, orbit" className="relative isolate overflow-hidden px-5 py-20 md:px-10">
       <div className="mx-auto max-w-[680px] text-center">
@@ -21,7 +32,7 @@ export function WhyV5() {
 
       {/* desktop orbit */}
       <div className="relative mx-auto mt-12 hidden aspect-square max-w-[860px] lg:block">
-        <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full text-gold">
+        <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full text-gold" style={{ transform: `rotate(${-step * 60}deg)`, transition: ease }}>
           {POS.map((p, i) => <line key={i} x1="50" y1="50" x2={p.x} y2={p.y} stroke="currentColor" strokeOpacity=".35" strokeWidth=".12" />)}
           <circle cx="50" cy="50" r={R} fill="none" stroke="currentColor" strokeOpacity=".18" strokeWidth=".12" />
         </svg>
@@ -36,14 +47,19 @@ export function WhyV5() {
             <p className="mt-2 text-[12px] font-semibold tracking-[.38em] text-text">{site.name}</p>
           </div>
         </div>
-        <ul>
-          {ADVANTAGES.map((a, i) => (
-            <li key={a.mark} className="absolute w-[220px] -translate-1/2 rounded-2xl bg-surface/80 p-4 text-center shadow-e2 ring-1 ring-line-gold backdrop-blur" style={{ left: `${POS[i].x}%`, top: `${POS[i].y}%` }}>
-              <Icon3D k={a.mark} className="mx-auto size-16" />
-              <h3 className="mt-2 font-display text-[24px] leading-tight text-text">{a.title}</h3>
-              <p className="mt-1 text-[12px] leading-5 text-muted">{a.line}</p>
-            </li>
-          ))}
+        <ul onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+          {ADVANTAGES.map((a, i) => {
+            const deg = (i - step) * 60; // each card rides an arm round the hub; the card turns back so it stays upright
+            return (
+              <li key={a.mark} className="pointer-events-none absolute inset-0" style={{ transform: `rotate(${deg}deg)`, transition: ease }}>
+                <div className="pointer-events-auto absolute flex h-[236px] w-[220px] flex-col items-center justify-center rounded-2xl bg-surface/80 p-4 text-center shadow-e2 ring-1 ring-line-gold backdrop-blur" style={{ left: "50%", top: `${50 - R}%`, transform: `translate(-50%,-50%) rotate(${-deg}deg)`, transition: ease }}>
+                  <Icon3D k={a.mark} className="size-16" />
+                  <h3 className="mt-2 font-display text-[24px] leading-tight text-text">{a.title}</h3>
+                  <p className="mt-1 text-[12px] leading-5 text-muted">{a.line}</p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
 

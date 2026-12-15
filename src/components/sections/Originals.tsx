@@ -6,6 +6,7 @@ import { ORIGINALS, type View } from "@/lib/originals";
 import { cn } from "@/lib/utils";
 import { GAME_SCREENS } from "./games";
 import { useGameModal } from "@/components/GameModal";
+import { LiveTag } from "@/components/LiveTag";
 
 const STEP = { "2d": 7000, "3d": 4200 }; // ms each game holds the stage; 2D long enough to see a round
 
@@ -77,7 +78,7 @@ export function Originals() {
                   // the game screen, mounted only while it holds the stage; it ends above the caption
                   on && Screen && <div role="img" aria-label={`${g.name}, 2D game screen, demo`} className="absolute inset-0 [--game-pb:92px] md:[--game-pb:116px]"><Screen /></div>
                 ) : on && video ? (
-                  <video key={video} src={video} poster={g.art[v].src} muted loop playsInline autoPlay preload="metadata" className="size-full object-cover" />
+                  <><video key={video} src={video} poster={g.art[v].src} muted loop playsInline autoPlay preload="metadata" className="size-full object-cover" /><LiveTag /></>
                 ) : (
                   <Image src={g.art[v]} alt={on ? `${g.name}, 3D view` : ""} sizes="(min-width: 1024px) 800px, 100vw"
                     className={cn("size-full object-cover", on && "motion-safe:animate-[orbit-3d_8s_ease-in-out_infinite_alternate]")} />

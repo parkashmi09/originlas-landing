@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useGameModal } from "@/components/GameModal";
 import { MYTHOLOGY } from "@/lib/mythology";
 import { cn } from "@/lib/utils";
+import { LiveTag } from "@/components/LiveTag";
 
 /**
  * Section 04, Mythology (owner: cinematic view only). Tales of Ramayan leads full width and tall, the other three cultures
@@ -29,6 +30,7 @@ export function Mythology() {
               <Image src={m.art} alt={`${m.name}, ${m.culture}`} sizes={lead ? "(min-width: 1380px) 1320px, 100vw" : "(min-width: 768px) 33vw, 100vw"}
                 className="absolute inset-0 -z-10 size-full object-cover motion-safe:animate-[drift-2d_18s_ease-in-out_infinite_alternate]" />
               {m.video && <video key={phone ? "p" : "w"} onTimeUpdate={m.winAt ? (e) => setWin(e.currentTarget.currentTime >= m.winAt!) : undefined} src={phone && m.videoPhone ? m.videoPhone : m.video} poster={m.art.src} muted loop playsInline autoPlay preload="metadata" className="absolute inset-0 -z-10 size-full object-cover" />}
+              {m.video && <LiveTag />}
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(1_8_5/.9))]" />
               {/* Tales of Ramayan: the moment Ravan falls, a big-win burst (owner: "100x mil gaya" type) */}
               {m.winAt && win && (

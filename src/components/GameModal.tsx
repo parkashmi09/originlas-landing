@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { LiveTag } from "@/components/LiveTag";
 
 export type GameView = { title: string; kicker: string; line: string; image?: StaticImageData; video?: string; perks?: string[] };
 
@@ -40,7 +41,7 @@ export function GameModal({ game, onClose }: { game: GameView; onClose: () => vo
       <div data-lenis-prevent="" className="max-h-[calc(100svh-32px)] overflow-y-auto overscroll-contain">
         <div className="relative aspect-video bg-surface">
           {game.video ? (
-            <video src={game.video} poster={game.image?.src} muted loop playsInline autoPlay className="size-full object-cover" />
+            <><video src={game.video} poster={game.image?.src} muted loop playsInline autoPlay className="size-full object-cover" /><LiveTag /></>
           ) : game.image ? (
             <Image src={game.image} alt={`${game.title}, preview`} sizes="(min-width: 960px) 960px, 100vw" className="size-full object-cover" />
           ) : null}
