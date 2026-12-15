@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { LazyVideo } from "@/components/LazyVideo";
 import { useEffect, useState } from "react";
 import { ORIGINALS, type View } from "@/lib/originals";
 import { revealOnStack } from "@/lib/scroll";
@@ -81,7 +82,7 @@ export function Originals() {
                   on && Screen && <div role="img" aria-label={`${g.name}, 2D game screen, demo`} className="absolute inset-0 [--game-pb:92px] md:[--game-pb:116px]"><Screen /></div>
                 ) : on && video ? (
                   <>
-                    <video key={video} src={video} poster={g.art[v].src} muted loop playsInline autoPlay preload="metadata" className="size-full object-cover"
+                    <LazyVideo key={video} src={video} poster={g.art[v].src} className="size-full object-cover"
                       onTimeUpdate={g.win ? (e) => setWin(e.currentTarget.currentTime >= g.win!.at) : undefined} />
                     <LiveTag />
                     {/* owner: where the round bursts, the win and its multiplier */}

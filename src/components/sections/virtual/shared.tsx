@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LazyVideo } from "@/components/LazyVideo";
 import type { Virtual } from "@/lib/virtuals";
 
 // Pieces both views of Section 05 use: the broadcast feed and the odds flash.
@@ -37,7 +38,7 @@ export function Feed({ sport }: { sport: Virtual }) {
   return (
     <>
       <Ground kind={sport.ground} />
-      {video && <video src={sport.video} poster={sport.poster?.src} muted loop playsInline autoPlay preload="metadata" onError={() => setVideo(false)} className="absolute inset-0 size-full object-cover" />}
+      {video && <LazyVideo src={sport.video} poster={sport.poster?.src} onError={() => setVideo(false)} className="absolute inset-0 size-full object-cover" />}
       <div aria-hidden="true" className="vs-scan pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_50%,transparent_55%,rgb(0_0_0/.6))]" />
     </>
