@@ -1,14 +1,26 @@
-import { site } from "@/lib/site";
+import { Header } from "@/components/shell/Header";
+import { Hero } from "@/components/sections/Hero";
+import { Reveal } from "@/components/Reveal";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { NAV } from "@/lib/nav";
 
-// Placeholder until the Hero is approved on /preview (master prompt, Phase 3).
+// The home page, built section by section after each is approved on /preview (master prompt, Phase 4).
 export default function Home() {
   return (
-    <main className="grid min-h-svh place-items-center px-6 text-center">
-      <div>
-        <p className="kicker">{site.descriptor}</p>
-        <h1 className="t-silver mt-4 font-display text-[56px] leading-none tracking-[.12em] md:text-[96px]">{site.name}</h1>
-        <p className="mt-4 text-muted">The site is being built. See /preview for the creative direction.</p>
-      </div>
-    </main>
+    <>
+      <SmoothScroll />
+      <Reveal />
+      <Header />
+      <main>
+        <Hero />
+        {/* the sections still to build keep their anchors so the header links work */}
+        {NAV.map((n) => (
+          <section key={n.id} id={n.id} className="mx-auto grid min-h-[60vh] max-w-[1380px] place-items-center border-t border-line px-5 text-center">
+            <div><p className="kicker">Next</p><p className="t-silver mt-3 font-display text-[40px]">{n.label}</p><p className="mt-2 text-muted">Comes after the hero is approved.</p></div>
+          </section>
+        ))}
+        <section id="contact" className="h-px" />
+      </main>
+    </>
   );
 }
