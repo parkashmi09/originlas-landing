@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Img";
 import { Waiting } from "@/components/Waiting";
 import { ALSO_LIVE, ORIGINALS } from "@/lib/originals";
 import { Head, SECTION } from "./ui";

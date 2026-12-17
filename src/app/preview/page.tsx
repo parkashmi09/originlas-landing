@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Img";
 import type { Metadata } from "next";
 import heroWeb from "@assets/hero/oryva-hero-portal-web-v1.webp";
 import heroPhone from "@assets/hero/oryva-hero-portal-phone-v1.webp";

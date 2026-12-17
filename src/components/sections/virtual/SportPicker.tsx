@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import Image from "next/image";
+import Image from "@/components/Img";
 import { VIRTUALS } from "@/lib/virtuals";
 
 export type View = "mobile" | "web";

@@ -1,6 +1,6 @@
 import { ADVANTAGE, ADVANTAGES } from "@/lib/advantage";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
+import Image from "@/components/Img";
 import type { StaticImageData } from "next/image";
 import ggr from "@assets/icons/oryva-why-ggr-v1.webp";
 import rtp from "@assets/icons/oryva-why-rtp-v1.webp";

@@ -1,7 +1,7 @@
 "use client";
 
 import "./teenpatti.css";
-import Image from "next/image";
+import Image from "@/components/Img";
 import { useEffect, useState } from "react";
 import { useGameModal } from "@/components/GameModal";
 import { cn } from "@/lib/utils";

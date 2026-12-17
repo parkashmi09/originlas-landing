@@ -18,7 +18,7 @@ import { Cricket } from "@/components/sections/deck/Cricket";
 import { Next3D } from "@/components/sections/deck/Next3D";
 import { Control } from "@/components/sections/deck/Control";
 import { Launch } from "@/components/sections/deck/Launch";
-import Image from "next/image";
+import Image from "@/components/Img";
 import roulette from "@assets/deck/origo-deck-roulette-hall-v1.webp";
 import arvr from "@assets/deck/origo-deck-arvr-v1.webp";
 import studio from "@assets/deck/origo-deck-brand-studio-v1.webp";

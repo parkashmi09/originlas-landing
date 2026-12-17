@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import { Waiting } from "@/components/Waiting";
 import Link from "next/link";
 import { LazyVideo } from "@/components/LazyVideo";

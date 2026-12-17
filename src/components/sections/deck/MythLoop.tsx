@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Img";
 import { Waiting } from "@/components/Waiting";
 import ram from "@assets/mythology/oryva-myth-ram-v1.webp";
 import { cn } from "@/lib/utils";

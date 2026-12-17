@@ -5,5 +5,6 @@ export const site = {
   name: "ORIGO",
   descriptor: "Original Games Studio",
   tagline: "Original by Design. Exceptional by Experience.",
+  poweredBy: "Code Factory", // shown under the wordmark in the logo (owner)
   description: "ORIGO builds original 2D and 3D casino games, mythology worlds and virtual sports for operators.",
 };

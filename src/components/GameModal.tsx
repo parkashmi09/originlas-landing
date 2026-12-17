@@ -1,6 +1,7 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image from "@/components/Img";
+import type { StaticImageData } from "next/image";
 import { LazyVideo } from "@/components/LazyVideo";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { LiveTag } from "@/components/LiveTag";

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Waiting } from "@/components/Waiting";
 import { LazyVideo } from "@/components/LazyVideo";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import { useGameModal } from "@/components/GameModal";
 import { MYTHOLOGY } from "@/lib/mythology";
 import { cn } from "@/lib/utils";
