@@ -22,6 +22,8 @@ export function Originals() {
   const [at, setAt] = useState(0);
   const [win, setWin] = useState(false);
   const [held, setHeld] = useState(false);
+  // the list shows four games until View more (owner: lighter on load)
+  const [more, setMore] = useState(false);
   // games marked `only` sit in one look's tour (Teen Patti is 3D only)
   const list = ORIGINALS.filter((g) => !g.only || g.only === view);
   const game = list[Math.min(at, list.length - 1)];
@@ -124,7 +126,7 @@ export function Originals() {
         <div>
           <p className="max-w-[420px] text-[15px] leading-7 text-text/80">{game.line}</p>
           <ol className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-2">
-            {list.map((g, i) => (
+            {(more ? list : list.slice(0, 4)).map((g, i) => (
               <li key={g.id}>
                 <button type="button" onClick={() => pick(i)} aria-pressed={i === at}
                   className={cn("group relative block w-full overflow-hidden rounded-2xl text-left transition-shadow duration-300",
@@ -138,6 +140,11 @@ export function Originals() {
               </li>
             ))}
           </ol>
+          {list.length > 4 && (
+            <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="pill pill-line mt-4 h-11 w-full">
+              {more ? "Show less" : `View more (${list.length - 4})`}
+            </button>
+          )}
           <a href="#contact" className="pill pill-line mt-8 hidden lg:inline-flex">Explore the Originals</a>
         </div>
       </div>
