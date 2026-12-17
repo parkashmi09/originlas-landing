@@ -18,6 +18,12 @@ import { Cricket } from "@/components/sections/deck/Cricket";
 import { Next3D } from "@/components/sections/deck/Next3D";
 import { Control } from "@/components/sections/deck/Control";
 import { Launch } from "@/components/sections/deck/Launch";
+import Image from "next/image";
+import roulette from "@assets/deck/origo-deck-roulette-hall-v1.webp";
+import arvr from "@assets/deck/origo-deck-arvr-v1.webp";
+import studio from "@assets/deck/origo-deck-brand-studio-v1.webp";
+const art = (src: typeof roulette) => <Image placeholder="blur" src={src} alt="" fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" />;
+
 // The home page, built section by section after each is approved on /preview (master prompt, Phase 4).
 export default function Home() {
   return (
@@ -40,8 +46,8 @@ export default function Home() {
         <VirtualSports />
         <Cricket />
         <JumboFlush />
-        <Next3D />
-        <Control />
+        <Next3D roulette={art(roulette)} arvr={art(arvr)} />
+        <Control studio={art(studio)} />
         <Launch />
         <Contact />
       </main>

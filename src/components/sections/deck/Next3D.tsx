@@ -28,7 +28,7 @@ export function Next3D({ roulette, arvr }: { roulette?: React.ReactNode; arvr?: 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-deep shadow-e3">
           {roulette}
-          <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgb(1_8_5/.9))] p-6 md:p-8">
+          <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgb(1_8_5/.94)_42%)] p-6 pt-20 md:p-8 md:pt-24">
             <p className="kicker">Already standing in our halls</p>
             <p className="mt-2 font-display text-[28px] leading-tight text-text md:text-[36px]">3D Roulette, <span className="t-gold italic">being made playable.</span></p>
             <p className="mt-1 text-[14px] text-text/75">A single-zero table with a full betting layout, in the Grand Imperial hall.</p>
