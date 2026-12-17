@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Waiting } from "@/components/Waiting";
 import { LazyVideo } from "@/components/LazyVideo";
 
 import Image from "next/image";
@@ -28,6 +29,7 @@ export function Mythology() {
           return (
             <article key={m.id} data-reveal="" style={{ "--i": i + 2 } as React.CSSProperties}
               className={cn("group relative isolate overflow-hidden rounded-[28px] bg-deep shadow-e3", lead ? "aspect-video md:col-span-3 md:aspect-[21/9]" : "aspect-[4/5] md:aspect-[4/5] lg:aspect-[3/4]")}>
+              <Waiting label="Summoning the legend" />
               <Image placeholder="blur" src={m.art} alt={`${m.name}, ${m.culture}`} sizes={lead ? "(min-width: 1380px) 1320px, 100vw" : "(min-width: 768px) 33vw, 100vw"}
                 className="absolute inset-0 -z-10 size-full object-cover motion-safe:animate-[drift-2d_18s_ease-in-out_infinite_alternate]" />
               {m.video && <LazyVideo key={phone ? "p" : "w"} onTimeUpdate={m.winAt ? (e) => { const on = e.currentTarget.currentTime >= m.winAt!; setWin((w) => (w[m.id] === on ? w : { ...w, [m.id]: on })); } : undefined} src={phone && m.videoPhone ? m.videoPhone : m.video} className="absolute inset-0 -z-10 size-full object-cover" />}

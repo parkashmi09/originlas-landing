@@ -1,4 +1,5 @@
 import { Head, Points, SECTION, Stats } from "./ui";
+import { Waiting } from "@/components/Waiting";
 
 // Owner's deck, "Built different" and "You are in control" pages.
 const STATS = [["45+", "originals"], ["65", "currencies, 14 crypto"], ["90–110%", "RTP you control"], ["1 day", "to go live"]] as const;
@@ -54,7 +55,7 @@ export function Control({ studio }: { studio?: React.ReactNode }) {
           <div className="mt-4"><Rows items={CONTROL} /></div>
         </div>
         <div className="flex flex-col overflow-hidden rounded-[28px] bg-deep shadow-e3">
-          <div className="relative aspect-[16/9]">{studio}</div>
+          <div className="relative isolate aspect-[16/9]"><Waiting label="Painting your brand" />{studio}</div>
           <div className="p-6 md:p-8">
             <p className="kicker">Brand studio</p>
             <p className="mt-3 font-display text-[28px] leading-tight text-text">Your brand, <span className="t-gold italic">in every game.</span></p>

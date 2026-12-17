@@ -110,3 +110,12 @@ button { cursor: pointer; }
   [class*="backdrop-blur"] { --tw-backdrop-blur: ; backdrop-filter: none !important; }
   header[class*="backdrop-blur"] { background-color: color-mix(in srgb, var(--canvas) 96%, transparent); }
 }
+
+/* Waiting (components/Waiting): phones only, a pulsing gold line over media still loading, on a soft dark halo */
+.wait { display: none; }
+@media (max-width: 767px) {
+  .wait { display: grid; background: radial-gradient(55% 40% at 50% 50%, rgb(1 8 5 / .55), transparent 75%); }
+  .wait-text { font-size: 10px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); text-align: center; padding: 0 24px; animation: wait-pulse 1.6s ease-in-out infinite !important; }
+  .wait-text::after { content: "…"; }
+}
+@keyframes wait-pulse { 50% { opacity: .3; } }

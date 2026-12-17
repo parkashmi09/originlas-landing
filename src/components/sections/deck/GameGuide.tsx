@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Waiting } from "@/components/Waiting";
 import { ALSO_LIVE, ORIGINALS } from "@/lib/originals";
 import { Head, SECTION } from "./ui";
 
@@ -10,7 +11,8 @@ export function GameGuide() {
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {ORIGINALS.map((g) => (
           <li key={g.id} className="flex flex-col overflow-hidden rounded-[24px] bg-deep shadow-e2">
-            <div className="relative aspect-[16/10]">
+            <div className="relative isolate aspect-[16/10]">
+              <Waiting label="Setting the table" />
               <Image placeholder="blur" src={g.art["3d"]} alt={`${g.name}, 3D`} fill sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
               <span className="absolute top-3 left-3 rounded-full bg-canvas/80 px-3 py-1 text-[11px] tracking-[.14em] text-gold uppercase">{g.only === "3d" ? "3D · live" : "2D + 3D"}</span>
             </div>

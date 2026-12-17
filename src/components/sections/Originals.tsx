@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Waiting } from "@/components/Waiting";
 import Link from "next/link";
 import { LazyVideo } from "@/components/LazyVideo";
 import { useEffect, useState } from "react";
@@ -76,7 +77,8 @@ export function Originals({ preview }: { preview?: boolean }) {
 
       <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1.55fr_1fr] lg:gap-10">
         {/* the stage */}
-        <div id="originals-stage" className="relative aspect-square overflow-hidden sm:aspect-[4/3] rounded-[28px] bg-deep shadow-e3 [perspective:1200px]">
+        <div id="originals-stage" className="relative isolate aspect-square overflow-hidden sm:aspect-[4/3] rounded-[28px] bg-deep shadow-e3 [perspective:1200px]">
+          {view === "3d" && <Waiting label="Dealing the next game" />}
           {ORIGINALS.map((g) => (["2d", "3d"] as const).filter((v) => !g.only || g.only === v).map((v) => {
             const on = g.id === game.id && v === view;
             return (

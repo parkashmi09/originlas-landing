@@ -1,4 +1,5 @@
 import { Head, Leads, SECTION, Stats } from "./ui";
+import { Waiting } from "@/components/Waiting";
 
 // Owner's deck, 3D Games and AR/VR pages.
 const STATS = [["1", "live 3D table game"], ["3", "grand halls"], ["8", "players per table"], ["5", "table levels"]] as const;
@@ -26,7 +27,8 @@ export function Next3D({ roulette, arvr }: { roulette?: React.ReactNode; arvr?: 
         lede="Live 3D Teen Patti is open today: up to 8 players from your site at one table, a live dealer, 5 table levels and 30-second turns. Every new live game launches the same way." />
       <Stats items={STATS} />
       <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-deep shadow-e3">
+        <div className="relative isolate aspect-[16/10] overflow-hidden rounded-[28px] bg-deep shadow-e3">
+          <Waiting label="Opening the grand hall" />
           {roulette}
           <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgb(1_8_5/.94)_42%)] p-6 pt-20 md:p-8 md:pt-24">
             <p className="kicker">Already standing in our halls</p>
@@ -61,7 +63,7 @@ export function Next3D({ roulette, arvr }: { roulette?: React.ReactNode; arvr?: 
           </ol>
           <p className="mt-4 text-[12px] text-muted">In development. Hardware support and dates will be confirmed as it is built.</p>
         </div>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-deep shadow-e3">{arvr}</div>
+        <div className="relative isolate aspect-[16/10] overflow-hidden rounded-[28px] bg-deep shadow-e3"><Waiting label="Stepping into the world" />{arvr}</div>
       </div>
       <Leads items={LEADS} />
     </section>

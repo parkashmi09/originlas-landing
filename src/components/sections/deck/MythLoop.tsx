@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Waiting } from "@/components/Waiting";
 import ram from "@assets/mythology/oryva-myth-ram-v1.webp";
 import { cn } from "@/lib/utils";
 import { Head, SECTION } from "./ui";
@@ -44,7 +45,8 @@ export function MythLoop() {
         </div>
 
         <div className="overflow-hidden rounded-[28px] bg-deep shadow-e3">
-          <div className="relative aspect-[16/7]">
+          <div className="relative isolate aspect-[16/7]">
+            <Waiting label="Summoning the legend" />
             <Image placeholder="blur" src={ram} alt="Rama draws his bow" fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover object-[50%_30%]" />
             <div className="absolute inset-0 bg-[linear-gradient(transparent_20%,var(--deep))]" />
             <div className="absolute inset-x-0 bottom-0 px-6 pb-2 md:px-8">
