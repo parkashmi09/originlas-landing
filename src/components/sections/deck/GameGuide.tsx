@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { ALSO_LIVE, MORE, ORIGINALS } from "@/lib/originals";
+import { ALSO_LIVE, ORIGINALS } from "@/lib/originals";
 import { Head, SECTION } from "./ui";
 
-/** /games: a card per Original (how a round plays, one fact), the deck's other headline games, and every title live. */
+/** /games: a card per Original (how a round plays, one fact), and every title live. */
 export function GameGuide() {
   return (
     <section id="guide" aria-label="Game guide" className={SECTION}>
@@ -22,19 +22,6 @@ export function GameGuide() {
           </li>
         ))}
       </ul>
-
-      <div>
-        <p className="kicker">More originals</p>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {MORE.map(([n, d, f]) => (
-            <li key={n} className="flex flex-col rounded-[24px] p-6 shadow-[inset_0_0_0_1px_var(--line-gold)]">
-              <h3 className="font-display text-[26px] text-text">{n}</h3>
-              <p className="mt-2 text-[14px] leading-6 text-muted">{d}</p>
-              <p className="t-gold mt-auto pt-4 font-display text-[22px]">{f}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
 
       <div className="rounded-[28px] bg-deep p-6 shadow-e3 md:p-10">
         <p className="kicker">Also live · 45+ in all</p>
