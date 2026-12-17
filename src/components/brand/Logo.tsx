@@ -55,7 +55,10 @@ export function Logo({ kind = "twin", className }: { kind?: MarkKind; className?
   return (
     <span className={cn("inline-flex items-center gap-3", className)}>
       <Mark kind={kind} className="size-9" />
-      <span className="t-gold font-sans text-[18px] font-semibold tracking-[.38em]">{site.name}</span>
+      <span className="inline-flex flex-col leading-none">
+        <span className="t-gold font-sans text-[18px] font-semibold tracking-[.38em]">{site.name}</span>
+        <span className="mt-1 font-sans text-[10px] font-medium tracking-[.28em] text-muted uppercase">by Codefactory</span>
+      </span>
     </span>
   );
 }
