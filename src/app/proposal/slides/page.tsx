@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Img";
 import { PropBar } from "@/components/proposal/PropBar";
 import { COVER, INVESTMENT, PILLARS, ROADMAP, STATS, STEPS, SUMMARY } from "@/lib/proposal";
 
