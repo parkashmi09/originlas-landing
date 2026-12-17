@@ -5,6 +5,7 @@ import type { StaticImageData } from "next/image";
 import { LazyVideo } from "@/components/LazyVideo";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { LiveTag } from "@/components/LiveTag";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 export type GameView = { title: string; kicker: string; line: string; image?: StaticImageData; video?: string; perks?: string[] };
 
@@ -58,7 +59,7 @@ export function GameModal({ game, onClose }: { game: GameView; onClose: () => vo
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             {/* SmoothScroll picks the #contact click up a frame later, once the dialog has released the page */}
-            <a href="#contact" onClick={onClose} className="pill pill-cream">Book a Demo</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={onClose} className="pill pill-cream">Book a Demo</a>
             <button type="button" autoFocus onClick={onClose} className="pill pill-line">Close</button>
           </div>
         </div>

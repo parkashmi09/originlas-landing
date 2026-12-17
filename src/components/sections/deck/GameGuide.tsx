@@ -2,6 +2,7 @@ import Image from "@/components/Img";
 import { Waiting } from "@/components/Waiting";
 import { ALSO_LIVE, ORIGINALS } from "@/lib/originals";
 import { Head, SECTION } from "./ui";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 /** /games: a card per Original (how a round plays, one fact), and every title live. */
 export function GameGuide() {
@@ -29,7 +30,7 @@ export function GameGuide() {
         <p className="kicker">Also live · 45+ in all</p>
         <p className="mt-4 text-[15px] leading-8 text-text/80">{ALSO_LIVE}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a href="#contact" className="pill pill-cream">Book a Demo</a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="pill pill-cream">Book a Demo</a>
           <p className="text-[13px] text-muted">RTP you set from 90% to 110% per game · live in one day</p>
         </div>
       </div>

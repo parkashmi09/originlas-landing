@@ -5,6 +5,7 @@ import Image from "@/components/Img";
 import { useEffect, useState } from "react";
 import { useGameModal } from "@/components/GameModal";
 import { cn } from "@/lib/utils";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 import teenpatti from "@assets/jumboflush/jf-play-game-teenpatti-v2.webp";
 import zhandu from "@assets/jumboflush/jf-play-game-zhandu-v2.webp";
 import flipper from "@assets/jumboflush/jf-play-game-flipper-v2.webp";
@@ -50,7 +51,7 @@ export function JumboFlush() {
             Our Teen Patti Tables. <span className="t-gold block italic">3D and multiplayer.</span>
           </h2>
         </div>
-        <a href="#contact" className="pill pill-cream">Book a Demo</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="pill pill-cream">Book a Demo</a>
       </div>
 
       <div data-reveal="" style={{ "--i": 2 } as React.CSSProperties} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}

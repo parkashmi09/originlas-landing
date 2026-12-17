@@ -5,6 +5,7 @@ import { Logo } from "@/components/brand/Logo";
 import { NAV } from "@/lib/nav";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 /**
  * Sits in the hero at the top, then turns into a dark translucent bar with a thin lower line once the page moves.
@@ -40,7 +41,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a href="#contact" className="pill pill-line ml-auto hidden h-11 lg:ml-4 lg:inline-flex">Book a Demo</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="pill pill-line ml-auto hidden h-11 lg:ml-4 lg:inline-flex">Book a Demo</a>
         <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}
           className="ml-auto grid size-11 place-items-center rounded-full shadow-[inset_0_0_0_1px_rgb(217_194_126/.4)] lg:hidden">
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 8h16M8 16h12" /></svg>
@@ -64,7 +65,7 @@ export function Header() {
                 open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0")}>{n.label}</a>
           ))}
         </nav>
-        <a href="#contact" onClick={() => setOpen(false)} className="pill pill-cream mt-auto w-full">Book a Demo</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="pill pill-cream mt-auto w-full">Book a Demo</a>
       </div>
     </header>
   );

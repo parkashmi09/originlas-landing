@@ -1,10 +1,6 @@
 import { Logo } from "@/components/brand/Logo";
 import { site } from "@/lib/site";
-
-const WHATSAPP_NUMBER = "916283431134"; // +91 62834 31134
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hi! I'd like a demo of your original games for my platform.",
-)}`;
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 /**
  * Section 07, Partner With Us: where every Book a Demo lands. One tap opens a WhatsApp chat with the studio.

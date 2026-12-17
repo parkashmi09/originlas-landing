@@ -7,6 +7,7 @@ import heroPhone from "@assets/hero/oryva-hero-portal-phone-v1.webp";
 import { HeroBenefits } from "@/components/sections/HeroBenefits";
 import { HeroRings } from "@/components/sections/HeroRings";
 import { site } from "@/lib/site";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 /**
  * Section 01 (owner picked layout A): copy on the left 42%, the emerald portal on the right, bleeding to the edges.
@@ -38,7 +39,7 @@ export function Hero() {
     <>
       <div className="flex flex-wrap gap-3">
         <a href="#originals" className="pill pill-cream">Explore Our Games</a>
-        <a href="#contact" className="pill pill-line">Book a Demo</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="pill pill-line">Book a Demo</a>
       </div>
       <HeroBenefits v={4} />
     </>
