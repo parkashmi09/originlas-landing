@@ -43,7 +43,6 @@ export function Contact() {
             </svg>
             Chat on WhatsApp
           </a>
-          <p className="text-[13px] text-muted">or call / message +91 62834 31134</p>
         </div>
       </div>
 
