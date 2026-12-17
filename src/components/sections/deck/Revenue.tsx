@@ -1,3 +1,4 @@
+import { ALSO_LIVE } from "@/lib/originals";
 import { Head, Points, SECTION, Stats } from "./ui";
 
 // Figures from the owner's deck (Original Games, next-gen, page 2).
@@ -8,7 +9,6 @@ const POINTS = [
   ["No studio cut, nothing to build", "Originals carry no third-party revenue share. We run the games, fairness and reporting; you go live in a day."],
 ] as const;
 const RTP = [["99%", "1%", "10,000"], ["97%", "3%", "30,000"], ["96%", "4%", "40,000"], ["90%", "10%", "100,000"]] as const;
-const ALSO = "Crash · Dice · Chicken Road · Stairs · Cigarette Road · HiLo · CoinFlip · Balloon · Cappadocia · Wheel · Spheres · Color Predictor · Slots · Diamonds · Scarab Twist · Baccarat · Roulette · Red Dog · Penalty Shootout · Flip · Shells · Rock Paper Scissors · Color Finder · Arrow Hit";
 
 /** Why we built Originals: the revenue case, the margin table and every title already live. */
 export function Revenue() {
@@ -39,7 +39,7 @@ export function Revenue() {
         </div>
         <div>
           <p className="kicker">Also live</p>
-          <p className="mt-4 text-[15px] leading-8 text-text/80">{ALSO}</p>
+          <p className="mt-4 text-[15px] leading-8 text-text/80">{ALSO_LIVE}</p>
         </div>
       </div>
     </section>
