@@ -9,6 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { Contact } from "@/components/sections/Contact";
 import { GameModalProvider } from "@/components/GameModal";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { BackgroundFX } from "@/components/BackgroundFX";
 import { Preloader } from "@/components/Preloader";
 
@@ -30,6 +31,7 @@ export default function Home() {
     <>
       <BackgroundFX />
       <SmoothScroll />
+      <ScrollToTop />
       <Preloader />
       <Reveal />
       <Header />
