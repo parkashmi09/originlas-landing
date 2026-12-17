@@ -51,7 +51,7 @@ export function Header() {
       {/* phones: the full-screen menu */}
       <div role="dialog" aria-modal="true" aria-label="Menu" aria-hidden={!open} inert={!open}
         style={{ backgroundColor: "#020d09" }}
-        className={cn("fixed inset-0 z-50 flex flex-col bg-[radial-gradient(80%_60%_at_80%_0%,rgb(8_127_91/.35),transparent_70%)] px-6 pb-10 transition-[opacity,visibility] duration-500 lg:hidden",
+        className={cn("fixed inset-0 z-50 h-[100dvh] w-screen flex flex-col bg-[radial-gradient(80%_60%_at_80%_0%,rgb(8_127_91/.35),transparent_70%)] px-6 pb-10 transition-[opacity,visibility] duration-500 lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0")}>
         <div className="flex h-[var(--header-h)] items-center">
           <Logo />
