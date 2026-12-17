@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { LazyVideo } from "@/components/LazyVideo";
 import { useEffect, useState } from "react";
 import { ORIGINALS, type View } from "@/lib/originals";
@@ -17,15 +18,14 @@ const STEP = { "2d": 7000, "3d": 4200 }; // ms each game holds the stage; 2D lon
  * in 3D, then round again (owner). The 2D/3D switch and the game list take over; the tour resumes after a pause.
  * The 2D view plays the game itself (games/, a demo round loop); the 3D art swings slightly in depth or plays its Flow clip.
  */
-export function Originals() {
+export function Originals({ preview }: { preview?: boolean }) {
   const [view, setView] = useState<View>("2d");
   const [at, setAt] = useState(0);
   const [win, setWin] = useState(false);
   const [held, setHeld] = useState(false);
-  // the list shows four games until View more (owner: lighter on load)
-  const [more, setMore] = useState(false);
   // games marked `only` sit in one look's tour (Teen Patti is 3D only)
-  const list = ORIGINALS.filter((g) => !g.only || g.only === view);
+  // home shows two games and links to /games for the rest (owner: one long page lagged, lighter load)
+  const list = ORIGINALS.filter((g) => !g.only || g.only === view).slice(0, preview ? 2 : undefined);
   const game = list[Math.min(at, list.length - 1)];
   const modal = useGameModal();
 
@@ -126,7 +126,7 @@ export function Originals() {
         <div>
           <p className="max-w-[420px] text-[15px] leading-7 text-text/80">{game.line}</p>
           <ol className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-2">
-            {(more ? list : list.slice(0, 4)).map((g, i) => (
+            {list.map((g, i) => (
               <li key={g.id}>
                 <button type="button" onClick={() => pick(i)} aria-pressed={i === at}
                   className={cn("group relative block w-full overflow-hidden rounded-2xl text-left transition-shadow duration-300",
@@ -140,11 +140,7 @@ export function Originals() {
               </li>
             ))}
           </ol>
-          {list.length > 4 && (
-            <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="pill pill-line mt-4 h-11 w-full">
-              {more ? "Show less" : `View more (${list.length - 4})`}
-            </button>
-          )}
+          {preview && <Link href="/games" className="pill pill-cream mt-4 h-12 w-full">View all games</Link>}
           <a href="#contact" className="pill pill-line mt-8 hidden lg:inline-flex">Explore the Originals</a>
         </div>
       </div>

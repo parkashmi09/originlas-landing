@@ -40,7 +40,7 @@ export default function Home() {
         <div id="advantage" className="mx-auto max-w-[1380px] scroll-mt-[calc(var(--header-h)+16px)] md:px-3"><WhyV5 /></div>
         {/* sections from the owner's deck (Original Games, next-gen) */}
         <Revenue />
-        <Originals />
+        <Originals preview />
         <Mythology />
         <MythLoop />
         <VirtualSports />

@@ -15,7 +15,7 @@ export async function preloadAll() {
   const phone = matchMedia(PHONE_MQ).matches;
   const clips = [
     ...MYTHOLOGY.map((m) => (phone && m.videoPhone) || m.video),
-    ...ORIGINALS.flatMap((g) => Object.values(g.video ?? {})),
+    ...ORIGINALS.slice(0, 2).flatMap((g) => Object.values(g.video ?? {})), // home previews two, the rest live on /games
     ...VIRTUALS.map((s) => s.video),
   ].filter((u): u is string => Boolean(u));
   for (const u of new Set(clips.map((c) => (phone ? phoneCut(c) : c)))) await fetch(u, { priority: "low" } as RequestInit).then((r) => r.blob()).catch(() => {});
