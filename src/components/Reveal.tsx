@@ -10,6 +10,8 @@ import { useEffect } from "react";
  */
 export function Reveal() {
   useEffect(() => {
+    // phones skip the entrances (owner's iPhone recording: a fast scroll outran them and sections showed empty)
+    if (matchMedia("(max-width: 767px)").matches) return;
     const root = document.documentElement;
     const mark = (el: HTMLElement, i: number) => {
       if (el.closest("[data-reveal]") || el.querySelector("[data-reveal]") || el.ariaHidden === "true") return;
