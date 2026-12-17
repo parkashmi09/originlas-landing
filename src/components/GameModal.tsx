@@ -44,7 +44,7 @@ export function GameModal({ game, onClose }: { game: GameView; onClose: () => vo
           {game.video ? (
             <><LazyVideo src={game.video} poster={game.image?.src} className="size-full object-cover" /><LiveTag /></>
           ) : game.image ? (
-            <Image src={game.image} alt={`${game.title}, preview`} sizes="(min-width: 960px) 960px, 100vw" className="size-full object-cover" />
+            <Image placeholder="blur" src={game.image} alt={`${game.title}, preview`} sizes="(min-width: 960px) 960px, 100vw" className="size-full object-cover" />
           ) : null}
         </div>
         <div className="p-6 md:p-10">

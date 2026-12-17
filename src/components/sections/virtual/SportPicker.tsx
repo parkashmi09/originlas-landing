@@ -50,7 +50,7 @@ export function SportPicker({ v, at, pick, view, setView, noSwitch }: P) {
       <div>
         {tabs((s, i, on) => tab(i, on, cn("group relative aspect-[16/9] overflow-hidden rounded-2xl text-left ring-1 transition", on ? "ring-2 ring-gold" : "opacity-70 ring-line hover:opacity-100"),
           <>
-            {s.poster && <Image src={s.poster} alt="" sizes="(min-width: 640px) 300px, 45vw" className="absolute inset-0 size-full object-cover" />}
+            {s.poster && <Image placeholder="blur" src={s.poster} alt="" sizes="(min-width: 640px) 300px, 45vw" className="absolute inset-0 size-full object-cover" />}
             <span className="absolute inset-0 bg-[linear-gradient(transparent_35%,rgb(1_8_5/.85))]" />
             <span className={cn("absolute bottom-2 left-3 text-[12px] font-semibold tracking-[.08em] uppercase", on ? "text-gold-hi" : "text-text")}>{s.short}</span>
           </>),
@@ -92,7 +92,7 @@ export function SportPicker({ v, at, pick, view, setView, noSwitch }: P) {
       {tabs((s, i, on) => tab(i, on, "flex flex-col items-center gap-2",
         <>
           <span className={cn("relative size-16 overflow-hidden rounded-full ring-2 transition", on ? "scale-105 ring-gold shadow-[0_0_24px_rgb(243_230_176/.3)]" : "opacity-60 ring-line")}>
-            {s.poster && <Image src={s.poster} alt="" sizes="64px" className="size-full object-cover" />}
+            {s.poster && <Image placeholder="blur" src={s.poster} alt="" sizes="64px" className="size-full object-cover" />}
           </span>
           <span className={cn("text-[10px] font-semibold tracking-[.1em] uppercase", on ? "text-gold-hi" : "text-muted")}>{s.short}</span>
         </>),

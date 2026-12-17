@@ -102,3 +102,11 @@ button { cursor: pointer; }
 
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
+
+/* Phones (owner: iPhone still lags and art breaks up while loading): nothing loops forever and nothing blurs what is
+   behind it live; each animation runs once and the glass panels stay plain translucent. */
+@media (max-width: 767px) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; }
+  [class*="backdrop-blur"] { --tw-backdrop-blur: ; backdrop-filter: none !important; }
+  header[class*="backdrop-blur"] { background-color: color-mix(in srgb, var(--canvas) 96%, transparent); }
+}

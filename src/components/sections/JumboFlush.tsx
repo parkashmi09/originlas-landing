@@ -65,7 +65,7 @@ export function JumboFlush() {
           <span key={at} aria-hidden="true" style={{ "--hue": g.hue } as React.CSSProperties}
             className="absolute inset-[12%_18%] rounded-full bg-[radial-gradient(closest-side,rgb(var(--hue)/.85),transparent)] opacity-0 blur-2xl motion-safe:animate-[flip-burst_1s_ease-out_.35s]" />
           {GAMES.map((x, i) => (
-            <Image key={x.id} src={x.art} alt={i === at ? `${x.name} table` : ""} aria-hidden={i !== at}
+            <Image key={x.id} placeholder="blur" src={x.art} alt={i === at ? `${x.name} table` : ""} aria-hidden={i !== at}
               sizes="(min-width: 1024px) 680px, 92vw"
               className={cn("absolute inset-0 size-full object-cover mix-blend-screen [mask-image:radial-gradient(closest-side,#000_62%,transparent)]",
                 "transition-[opacity,transform] motion-reduce:transition-opacity motion-reduce:delay-0 motion-reduce:duration-500",

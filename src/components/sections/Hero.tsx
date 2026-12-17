@@ -49,11 +49,11 @@ export function Hero() {
       {/* the portal */}
       <div ref={stage} className="absolute inset-0 -z-10 will-change-transform [mask-image:linear-gradient(#000_70%,transparent)]">
         <div className="absolute inset-0 hidden md:block">
-          <Image src={heroWeb} alt="" priority sizes="(min-width: 768px) 100vw, 1px" className="size-full object-cover object-[70%_50%] motion-safe:animate-[breathe_14s_ease-in-out_infinite_alternate]" />
+          <Image placeholder="blur" src={heroWeb} alt="" priority sizes="(min-width: 768px) 100vw, 1px" className="size-full object-cover object-[70%_50%] motion-safe:animate-[breathe_14s_ease-in-out_infinite_alternate]" />
           <HeroRings className="absolute top-1/2 left-[67%] aspect-square h-[92%] -translate-1/2 mix-blend-screen" />
         </div>
         <div className="absolute inset-x-0 top-[calc(var(--header-h)+150px)] h-[min(92vw,440px)] md:hidden">
-          <Image src={heroPhone} alt="" priority sizes="(max-width: 767px) 100vw, 1px" className="size-full object-cover [mask-image:linear-gradient(transparent,#000_20%,#000_74%,transparent)] motion-safe:animate-[breathe_14s_ease-in-out_infinite_alternate]" />
+          <Image placeholder="blur" src={heroPhone} alt="" priority sizes="(max-width: 767px) 100vw, 1px" className="size-full object-cover [mask-image:linear-gradient(transparent,#000_20%,#000_74%,transparent)] motion-safe:animate-[breathe_14s_ease-in-out_infinite_alternate]" />
           <HeroRings className="absolute top-[44%] left-1/2 w-[112%] -translate-1/2 mix-blend-screen" />
         </div>
         <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--canvas)_8%,rgb(1_8_5/.6)_34%,transparent_56%)] md:block" />

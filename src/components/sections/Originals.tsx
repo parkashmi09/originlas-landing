@@ -100,7 +100,7 @@ export function Originals() {
                     )}
                   </>
                 ) : seen.includes(`${g.id}-${v}`) && (
-                  <Image src={g.art[v]} alt={on ? `${g.name}, 3D view` : ""} sizes="(min-width: 1024px) 800px, 100vw"
+                  <Image placeholder="blur" src={g.art[v]} alt={on ? `${g.name}, 3D view` : ""} sizes="(min-width: 1024px) 800px, 100vw"
                     className={cn("size-full object-cover", on && "motion-safe:animate-[orbit-3d_8s_ease-in-out_infinite_alternate]")} />
                 )}
               </div>
@@ -129,7 +129,7 @@ export function Originals() {
                 <button type="button" onClick={() => pick(i)} aria-pressed={i === at}
                   className={cn("group relative block w-full overflow-hidden rounded-2xl text-left transition-shadow duration-300",
                     i === at ? "shadow-[inset_0_0_0_1.5px_var(--gold),0_14px_30px_-16px_rgb(217_194_126/.6)]" : "shadow-[inset_0_0_0_1px_rgb(255_255_255/.08)]")}>
-                  <Image src={g.art[view]} alt="" sizes="(min-width: 1024px) 220px, 45vw" className={cn("aspect-[4/3] w-full object-cover transition-[transform,opacity] duration-700 group-hover:scale-105", i !== at && "opacity-70")} />
+                  <Image placeholder="blur" src={g.art[view]} alt="" sizes="(min-width: 1024px) 220px, 45vw" className={cn("aspect-[4/3] w-full object-cover transition-[transform,opacity] duration-700 group-hover:scale-105", i !== at && "opacity-70")} />
                   <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[linear-gradient(transparent,rgb(1_8_5/.9))] px-3 pt-6 pb-2.5">
                     <span className="text-[13px] font-semibold">{g.name}</span>
                     <span className="text-[11px] tracking-[.14em] text-gold">{view === "2d" ? "2D" : "3D"}</span>
