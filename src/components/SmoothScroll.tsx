@@ -13,7 +13,8 @@ export function SmoothScroll() {
   useEffect(() => {
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const lenis = reduced ? null : new Lenis({ autoRaf: true, lerp: 0.09, prevent: (node) => !!node.closest("[role=dialog]") });
+    // touch screens keep the phone's own scrolling (owner: iPhone lags); Lenis only for mouse and trackpad
+    const lenis = reduced || matchMedia("(pointer: coarse)").matches ? null : new Lenis({ autoRaf: true, lerp: 0.09, prevent: (node) => !!node.closest("[role=dialog]") });
     (window as unknown as { origoLenis?: Lenis | null }).origoLenis = lenis; // sections that scroll the page themselves use it too
 
     const onClick = (e: MouseEvent) => {
@@ -27,7 +28,7 @@ export function SmoothScroll() {
       requestAnimationFrame(() => {
         const top = el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(el).scrollMarginTop || "0");
         if (lenis) lenis.scrollTo(top);
-        else scrollTo({ top });
+        else scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
       });
     };
     document.addEventListener("click", onClick);
