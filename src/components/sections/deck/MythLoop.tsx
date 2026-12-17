@@ -14,10 +14,10 @@ const LOOP = [
 ] as const;
 const BOSSES = [
   ["Shurpanakha", "Level 1 · Easy", "60%", "1.61×"],
-  ["Khara and Dushana", "Level 2 · Medium", "45%", "2.15×"],
-  ["The golden deer", "Level 3 · Hard", "30%", "3.23×"],
-  ["Kumbhakarna", "Level 4 · Expert", "18%", "5.38×"],
-  ["Ravana", "Level 5 · Legend", "10%", "9.70×"],
+  ["Khara and Dushana", "Level 2 · Medium", "21.6%", "4.50×"],
+  ["The golden deer", "Level 3 · Hard", "7.6%", "12.70×"],
+  ["Kumbhakarna", "Level 4 · Expert", "2.7%", "35.60×"],
+  ["Ravana", "Level 5 · Legend", "0.97%", "100×"],
 ] as const;
 
 /** How a mythology plays: the five-step loop as a timeline, then the Ramayana's five bosses as a ladder of chance and payout. */
